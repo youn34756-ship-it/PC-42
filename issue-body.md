@@ -8,7 +8,7 @@ We construct a continuous one-parameter family of spatially asymptotically flat 
 
 ### Claim
 
-Full solution to both registered PC-42 targets.
+full solution
 
 ### Checker verdict
 
