@@ -10,6 +10,8 @@ The examples are extendible, geodesically incomplete flat spacetimes. The regist
 
 ## Reproduction
 
+The original PC-42 V1 comparator accepted both targets in one 117-second run, awarding level A, milestone L4, and 2 points out of 2. See [the raw checker output](full-check.json) and [verification log](log.md).
+
 Use the official PC-42 V1 package, Lean 4.35.0, and the package's comparator environment. From this repository run
 
 ```sh
