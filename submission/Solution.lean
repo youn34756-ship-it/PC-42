@@ -10,8 +10,8 @@ noncomputable section
 namespace PC000042
 
 abbrev Index := Fin 4
-abbrev Coordinates := Fin 4 → ℝ
-abbrev MetricMatrix := Matrix (Fin 4) (Fin 4) ℝ
+abbrev Coordinates := Index → ℝ
+abbrev MetricMatrix := Matrix Index Index ℝ
 
 def minkowski : MetricMatrix := Matrix.diagonal (fun μ => if μ = 0 then -1 else 1)
 
@@ -29,7 +29,7 @@ def LorentzMetric.derivative (order : ℕ) (field : LorentzMetric) :
 instance : TopologicalSpace LorentzMetric :=
   .induced (fun field order => LorentzMetric.derivative order field) inferInstance
 
-def basisVector (axis : Fin 4) := Pi.single (M := fun _ : Fin 4 => ℝ) axis 1
+def basisVector (axis : Index) : Coordinates := Pi.single axis 1
 
 def coordinateDerivative (scalar : Coordinates → ℝ) (axis : Index) (x : Coordinates) :=
   (fderiv ℝ scalar x) (basisVector axis)
@@ -42,42 +42,39 @@ def DiffeomorphEquivalent (left right : LorentzMetric) :=
   ∃ map : Coordinates ≃ₘ[ℝ] Coordinates, pullback map right = left.components
 
 def christoffel (field : LorentzMetric) (a i j : Index) (x : Coordinates) : ℝ :=
-  let d (axis row col : Index) := coordinateDerivative (fun q => field.components q row col) axis x
-  (1/2 : ℝ) * ∑ k : Index, (field.components x)⁻¹ a k * (d i k j + d j k i - d k i j)
+  (1/2 : ℝ) * ∑ m : Index, (field.components x)⁻¹ a m *
+    (coordinateDerivative (fun u => field.components u m j) i x
+    + coordinateDerivative (fun u => field.components u m i) j x
+    - coordinateDerivative (fun u => field.components u i j) m x)
 
 def ricci (field : LorentzMetric) (i j : Index) (x : Coordinates) : ℝ :=
-  let Γ := christoffel field
-  let d (a s t axis : Index) := coordinateDerivative (Γ a s t) axis x
-  ∑ k : Index, (d k i j k - d k i k j +
-    ∑ l : Index, (Γ k k l x * Γ l i j x - Γ k j l x * Γ l i k x))
+  ∑ m : Index, (coordinateDerivative (christoffel field m i j) m x
+    - coordinateDerivative (christoffel field m i m) j x
+    + ∑ n : Index, (christoffel field m m n x * christoffel field n i j x
+                    - christoffel field m j n x * christoffel field n i m x))
 
 def spatialRadius (x : Coordinates) := Real.sqrt (∑ k : Fin 3, x (Fin.succ k) ^ 2)
-
-private abbrev jetBound (h : Coordinates → MetricMatrix) (p : Coordinates) (C α : ℝ) : Prop :=
-  ∀ i j : Index, ∀ m : ℕ, m ≤ 3 → ∀ axes : Fin m → Index,
-    |iteratedFDeriv ℝ m (fun q => h q i j - minkowski i j) p (fun k => basisVector (axes k))|
-      ≤ C * (1 + spatialRadius p) ^ (-α - (m : ℝ))
-
-private abbrev spatialBound (a : MetricMatrix) (C : ℝ) : Prop :=
-  ∀ w : Fin 3 → ℝ, C⁻¹ * (∑ k, w k ^ 2) ≤
-    ∑ k, ∑ l, a k.succ l.succ * w k * w l
 
 def HasAsymptoticallyFlatEnd (field : LorentzMetric) : Prop :=
   ∃ e : OpenPartialHomeomorph Coordinates Coordinates, ∃ r s α : ℝ, ∃ K : ℝ → ℝ,
     0 < r ∧ 0 < s ∧ 1/2 < α ∧ α < 1 ∧ (∀ t, 0 < K t) ∧
     ContDiffOn ℝ ∞ e e.source ∧ ContDiffOn ℝ ∞ e.symm e.target ∧
+    let h := pullback e field
     ∀ p : Coordinates, r ≤ spatialRadius p → |p 0| ≤ s * spatialRadius p →
-      let h := pullback e field
       let C := K (p 0)
-      let a := h p
-      p ∈ e.source ∧ jetBound h p C α ∧
-      (∀ i j, |a i j| + |a⁻¹ i j| ≤ C) ∧
-      a 0 0 ≤ -C⁻¹ ∧ a⁻¹ 0 0 ≤ -C⁻¹ ∧ spatialBound a C
+      p ∈ e.source ∧
+      (∀ i j : Index, ∀ m : ℕ, m ≤ 3 → ∀ axes : Fin m → Index,
+        |iteratedFDeriv ℝ m (fun q => h q i j - minkowski i j) p
+          (fun k => basisVector (axes k))| ≤ C * (1 + spatialRadius p) ^ (-α - (m : ℝ))) ∧
+      (∀ i j : Index, |h p i j| + |(h p)⁻¹ i j| ≤ C) ∧
+      h p 0 0 ≤ -C⁻¹ ∧ (h p)⁻¹ 0 0 ≤ -C⁻¹ ∧
+      ∀ w : Fin 3 → ℝ, C⁻¹ * (∑ k : Fin 3, w k ^ 2) ≤
+        ∑ k : Fin 3, ∑ l : Fin 3, h p k.succ l.succ * w k * w l
 
-def asymptoticallyFlat : Set LorentzMetric := fun field => HasAsymptoticallyFlatEnd field
+def asymptoticallyFlat : Set LorentzMetric := {field | HasAsymptoticallyFlatEnd field}
 
-def asymptoticallyFlatVacuum : Set LorentzMetric := fun field =>
-  field ∈ asymptoticallyFlat ∧ ∀ i j p, ricci field i j p = 0
+def asymptoticallyFlatVacuum : Set LorentzMetric := {field ∈ asymptoticallyFlat |
+  ∀ i j : Index, ∀ p : Coordinates, ricci field i j p = 0}
 
 structure PolishAction where
   G : Type
@@ -94,8 +91,8 @@ structure PolishAction where
 attribute [instance] PolishAction.groupG PolishAction.topologyG PolishAction.topologyX PolishAction.action
 
 def PolishAction.GenericallyErgodic (act : PolishAction) : Prop :=
-  let orbit (z : act.X) := MulAction.orbit act.G z
-  (∃ z, Dense (orbit z)) ∧ ∀ z, IsMeagre (orbit z)
+  (∃ z : act.X, Dense (MulAction.orbit act.G z)) ∧
+  ∀ z : act.X, IsMeagre (MulAction.orbit act.G z)
 
 def Rich (S : Set LorentzMetric) : Prop :=
   ∃ act : PolishAction, act.GenericallyErgodic ∧ ∃ reduce : act.X → S,
