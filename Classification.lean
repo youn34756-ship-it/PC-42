@@ -40,8 +40,8 @@ private theorem planar_classification {θ φ : ℝ} (Y Z : ℝ → ℝ → ℝ)
   have ht : Marked θ (1/3) 3 := Or.inr (Or.inr ⟨rfl,0,by simp⟩)
   obtain ⟨hd,hs⟩ := horizontal (rows (maps _ _ h0)) (rows (maps _ _ h1)) (rows (maps _ _ h4))
     (by simpa [distSq] using iso _ _ _ _ h1 h0)
-    (by convert iso _ _ _ _ h4 h0 using 1 <;> norm_num [distSq])
-    (by convert iso _ _ _ _ h4 h1 using 1 <;> norm_num [distSq])
+    (by convert iso _ _ _ _ h4 h0 using 1; norm_num [distSq])
+    (by convert iso _ _ _ _ h4 h1 using 1; norm_num [distSq])
   have coord {s : ℝ} (hs : Y 1 0=Y 0 0+s) (hsgn : s=1 ∨ s= -1)
       {y z} (h : Marked θ y z) :
       Y y z=Y 0 0+s*y ∧ (Z y z-Z 0 0)^2=z^2 := by

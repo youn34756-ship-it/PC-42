@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MODULES = ("SlitChart", "FlatFamily", "Parameter", "Rigidity", "DomainEquivalence",
-           "Markers", "Classification", "NullRotation")
+           "Markers", "Classification", "NullRotation", "Vacuum")
 
 
 def main():
@@ -23,6 +23,8 @@ def main():
         chunks.append(body + "\nend\n")
     chunks.append("theorem PC000042.asymptoticallyFlat_is_rich :\n"
                   "    PC000042.Rich PC000042.asymptoticallyFlat := Slit.general_rich\n")
+    chunks.append("theorem PC000042.asymptoticallyFlatVacuum_is_rich :\n"
+                  "    PC000042.Rich PC000042.asymptoticallyFlatVacuum := Slit.Vacuum.vacuum_rich\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes("\n".join(chunks).encode("utf-8"))
 
