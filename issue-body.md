@@ -1,3 +1,5 @@
+> Historical submission template. Its 117-second verdict and older materials links refer to the historical reconstruction. The reviewed standalone artifact is [source commit 7facc36cad10](https://github.com/youn34756-ship-it/PC-42/tree/7facc36cad10b42a2173d33243d4f1f55fc1d1d7). See [REPRODUCTION.md](REPRODUCTION.md) for exact file hashes, result bindings and direct verification.
+
 ### Problem
 
 [PC-42 — Borel completeness obstruction for asymptotically flat general relativity](https://openrsi.foundation/openrsi-physics/#commons/p/PC-42)

@@ -7,3 +7,11 @@
 5. Rebuilt from a fresh download of public source commit 1835010e14fa9b177653107691a1e057977e5827 and compared the result byte for byte with the file submitted to the comparator. Its SHA-256 is `e10779594ea9e822c52d352e16f879a3cb94713060a0a37827192c8140dbb3b9`.
 
 The combined run accepted both registered statements in a single pass. Its stdout is in [full-check.json](full-check.json). This records local use of the official checker. Independent project review is a separate step.
+
+## Artifact clarification on 5 December 2026
+
+The 117-second record in full-check.json belongs to the historical reconstruction from source commit 1835010e14fa9b177653107691a1e057977e5827, SHA-256 e10779594ea9e822c52d352e16f879a3cb94713060a0a37827192c8140dbb3b9.
+
+The reviewed standalone file is source commit 7facc36cad10b42a2173d33243d4f1f55fc1d1d7, SHA-256 e7fc722179e22c7c8e09c6cf79661a90d0847c5ccf7738e9faa83089f6b90e17. The retained later 109-second log is now published under verification/pinned-original-109s.json. A fresh byte-pinned run on 5 December 2026 passed L4, 2/2 targets, with measured wrapper wall time 282.64903420000337 seconds. See REPRODUCTION.md and verification/pinned-exact-replay/.
+
+The Git blob was extracted directly to avoid checkout line-ending conversion. The historical rebuild was also regenerated and its separate SHA-256 confirmed. Historical templates are labeled in issue-body.md and submit.md. The redacted construction trajectory is linked from trajectory/README.md.

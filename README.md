@@ -10,15 +10,10 @@ The examples are extendible, geodesically incomplete flat spacetimes. The regist
 
 ## Reproduction
 
-The original PC-42 V1 comparator accepted both targets in one 117-second run, awarding level A, milestone L4, and 2 points out of 2. See [the raw checker output](full-check.json) and [verification log](log.md).
+The reviewed standalone file is pinned at commit 7facc36cad10b42a2173d33243d4f1f55fc1d1d7, with SHA-256 e7fc722179e22c7c8e09c6cf79661a90d0847c5ccf7738e9faa83089f6b90e17. The official intake accepted that file at L4, score 2, in attempt 2.
 
-Use the official PC-42 V1 package, Lean 4.35.0, and the package's comparator environment. From this repository run
+[REPRODUCTION.md](REPRODUCTION.md) gives commands to extract its exact Git blob bytes, verify the hash and run the official comparator directly. It also identifies the historical reconstruction and binds each recorded result to its source and SHA-256. The earlier 117-second record refers to the historical reconstruction.
 
-```sh
-python3 build_solution.py "$TASK/tests/verifier/lean/Challenge.lean" submission/Solution.lean
-python3 "$TASK/tests/verifier/check.py" submission
-```
-
-Here `TASK` is the path to the unpacked official task. The builder combines the nine original proof modules with the definitions from your copy of the task. The standalone file and the gated task package are generated or obtained locally.
+The [redacted AI trajectory](trajectory/README.md) provides selected timestamped construction tool calls and their observed outputs.
 
 Problem and background: [Physics Commons PC-42](https://openrsi.foundation/openrsi-physics/#commons/p/PC-42), [Panagiotopoulos, Sparling and Christodoulou](https://arxiv.org/abs/2305.04818). OpenAI Codex assisted with the mathematical construction and the Lean proofs.
