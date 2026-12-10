@@ -1,0 +1,210 @@
+\ifdefined\readingedition
+  \documentclass[10pt,a4paper]{article}
+\else
+  \documentclass[12pt,a4paper]{article}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\ifdefined\readingedition
+  \usepackage[margin=17mm,top=20mm,bottom=20mm]{geometry}
+\else
+  \usepackage[margin=25mm,includefoot]{geometry}
+\fi
+\usepackage{mathtools}
+\usepackage{graphicx,booktabs,array,caption}
+\usepackage{setspace,lineno}
+\usepackage[super,sort&compress,comma]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\ifdefined\readingedition
+  \setstretch{1.04}
+  \setlength{\columnsep}{6mm}
+\else
+  \doublespacing
+\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\DeclareCaptionLabelSeparator{barsep}{\enspace|\enspace}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\captionsetup{font=small,labelfont=bf,labelsep=barsep}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\G}{\mathrm{SO}^{+}(1,3)}
+\newcommand{\GL}{\mathrm{GL}(4,\R)}
+\newcommand{\Fell}{\mathcal F}
+\newcommand{\Iso}{\simeq_{\mathrm{diff}}}
+\newcommand{\Ob}{\mathcal O}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TOT}{\mathrm{TOT}}
+\newcommand{\HALT}{\mathrm{HALT}}
+\renewcommand{\refname}{References}
+\renewcommand{\bibnumfmt}[1]{#1.}
+\hypersetup{pdftitle={Complete spacetime classification and the limits of computation},pdfauthor={Jing-Hong Han}}
+\ifdefined\readingedition
+  \hypersetup{pdfsubject={Two-column reading edition of a working manuscript; not the journal version}}
+\fi
+\begin{document}
+\linenumbers
+\noindent{\LARGE\bfseries Complete spacetime classification and the limits of computation\par}
+\vspace{6pt}
+{\large Jing-Hong Han$^{*}$\par}
+{\small $^{*}$Affiliation and correspondence details to be confirmed.\par}
+\vspace{6pt}
+\textbf{General relativity permits different descriptions of the same geometry. The search for observables that distinguish physically inequivalent spacetimes has consequently been a central problem of gravity since the 1950s\cite{bergmann56,bergmann,komar}. Recent incompleteness theorems show that a complete classification by equality of Borel-definable values is impossible on sufficiently rich families\cite{psc}. Here we show that complete geometric classification can nevertheless be achieved without selecting invariant representatives. For all connected smooth four-dimensional Lorentzian spacetimes, allowing arbitrary manifold topology, we construct a single Borel assignment of pairs of closed subsets of the Lorentz group. Two spacetimes are globally isometric exactly when their assigned pairs are related by a common group translation. Yet the equivalence relation itself is undecidable: no ordinary Turing algorithm can always decide isometry from effective metric descriptions, even for analytic, geodesically complete vacuum solutions. The obstruction is independent of the chosen classification, because such a decision algorithm would solve the halting problem. Thus the impossibility of complete ordinary Borel invariants need not prevent a complete geometric classification, whereas a universal exact computational decision remains impossible. These results distinguish the existence of a description from the ability to recognize the geometry it describes.}
+
+A gravitational field is not identified by the numbers that appear in its metric tensor. Those numbers depend on the coordinates used to describe it. A transformation that changes every component of a metric can leave the geometry unchanged; conversely, two geometries that agree locally can differ globally. The question of what identifies a spacetime independently of its description therefore lies at the heart of the problem of observables in general relativity. It is a question about the full geometry, including its topology, rather than merely the classification of known solutions.
+
+The programme initiated by Bergmann and developed by Komar sought quantities that retain physical meaning under the freedom of spacetime descriptions\cite{bergmann56,bergmann,komar}. Relational observables express physical predictions in terms of correlations between dynamical variables\cite{rovelli,dittrich}. Other work has established restrictions on local gravitational observables and constructed generalizations that separate orbits on suitable classes of metrics\cite{torre,khavkine,chaos}. These investigations have exposed how strongly the existence of observables depends on what is required of them. In 2023, Panagiotopoulos, Sparling and Christodoulou\cite{psc} showed that, on sufficiently rich collections of spacetimes, even in vacuum, a complete family of observables cannot be encoded by a Borel map into a standard Borel space whose values agree precisely for isometric spacetimes. This is a restriction on a regularity-preserving form of description, not a restriction on the physical equivalence relation.
+
+There are two logically different questions behind this difficulty. Must a complete description assign a single invariant value, or may it describe an object only up to a prescribed transformation? And if a complete description exists, must a finite algorithm be able to decide when two descriptions represent the same object? Physics does not in general require the first. The second is a much stronger demand on the means available to recognize a geometry. We establish a positive answer to the existence question with a fixed finite-dimensional group, and a negative answer to the algorithmic question that applies to \emph{any} method of exact classification. The latter is not an obstruction peculiar to our construction.
+
+\section*{Complete classification by group orbits}
+Let a spacetime $s=(M,g)$ consist of a nonempty connected, Hausdorff, second-countable smooth four-manifold without boundary and a smooth metric of signature $(-,+,+,+)$. Write $s\Iso t$ when a smooth diffeomorphism from the first manifold onto the second pulls the second metric back to the first. We allow all such manifolds and do not impose the Einstein equations, orientability, a common topology, geodesic completeness or any symmetry. We study the metric geometry; separately specified matter fields and boundary conditions are not part of this equivalence relation. A supplied time or space orientation can be incorporated as a mark (Supplementary Information).
+
+Let $\mathcal S$ be a standard Borel space of countable atlas presentations of these spacetimes, as constructed in Methods. Every spacetime has a presentation; different presentations of the same geometry are allowed. An ordinary complete Borel invariant would assign equal values exactly when $s\Iso t$. The incompleteness theorem rules out this approach on rich families. But it leaves open a different type of description, explicitly proposed in equation (9) and Problem 6 of ref.~\citealp{psc}: a Borel assignment with values compared by a group action. Such a relaxation need not change a single physical equivalence.
+
+Let $G=\G$ be the proper orthochronous Lorentz group and $\Fell(G)$ its space of closed subsets, including the empty set, equipped with the Fell topology\cite{fell,kechris}. This is a compact metrizable space on which $G$ acts continuously by left translation. We prove that there is a single Borel map $\Ob:\mathcal S\to\Fell(G)^2$ for which
+\begin{equation}
+ s\Iso t\quad\Longleftrightarrow\quad
+ \exists\Lambda\in G:\ \Ob(t)=\Lambda\cdot\Ob(s).
+ \label{eq:main}
+\end{equation}
+The action on the right translates both closed sets. The same assignment and the same group work for every allowed topology, including nonisometric spacetimes whose underlying manifolds are not diffeomorphic. In this sense the full global geometry is retained. The orbit, rather than the particular pair of sets used to represent it, is independent of the presentation.
+
+There is an important distinction between using a Lorentz group in this way and assuming that curved spacetimes possess a global Lorentz symmetry. The group acts here on a description of the geometry, not on the physical points of every spacetime. Nor is the complete gravitational field compressed into six real parameters: the assigned closed sets may encode infinitely much information. Equation (\ref{eq:main}) replaces the equivalence test on spacetime metrics by a fixed group-orbit relation; it does not make that relation an ordinary equality of Borel values. The quotient by this action need not be a standard Borel space admitting Borel complete numerical labels. Hence our construction is compatible with the earlier impossibility result.
+
+\section*{Recording global geometry}
+The local equivalence of metrics is well studied through the Cartan--Karlhede method and curvature invariants\cite{karlhede,coley,pravda}. A global classification must also retain how local geometric data fit together. We obtain such information by considering full tangent frames and the geometry of their motion. The canonical solder form $\theta$ records displacement in a moving frame and the Levi-Civita connection form $\omega_g$ records its changes relative to parallel transport. Together they give a positive-definite auxiliary metric $h_g=|\theta|^2+|\omega_g|^2$ on the full frame bundle. This metric is natural under spacetime isometries, even when the underlying manifolds differ.
+
+The auxiliary metric need not be complete. We rescale its length element intrinsically so that closed bounded balls become compact, retaining the original manifold and its topology. A fixed reflection joins the two possible components of the frame bundle without choosing a global orientation. From any initial frame, finite sequences of horizontal and vertical motions with rational flow times, together with the reflection, reach a dense set of frames. The pairwise distances between their endpoints, and the original metric components in those frames, give an infinite record $T_s(p)$ of the spacetime rooted at a frame $p$. The crucial property is that equal rooted records imply a global isometry, not just local agreement. Equality of the distance records extends to a map of the entire frame bundles; the recorded motions force it to be a natural lift of a diffeomorphism, and the metric entries force this diffeomorphism to preserve the Lorentzian metric.
+
+A root is only an aid to description. If we now attempted to choose one canonical record for every spacetime, we would encounter the incompleteness obstruction again. Instead we organize the realized records into a nonempty countable family of compact sets, using the proper auxiliary distance. The family is intrinsic: it is identical for isometric spacetimes and disjoint for nonisometric ones. From any of its members the entire family can be enumerated in a Borel manner, using the re-rooting of the original record. This step draws on the descriptive classification of metric spaces and locally compact structures\cite{gao,hmt,malicki,kechris24}; related work has studied the complexity of classifying manifolds and discrete subgroups\cite{bs}. Here the frame geometry makes these ideas applicable to Lorentzian geometry across different underlying manifolds.
+
+It remains to express the freedom of choosing a member of this family using a group that is fixed in advance. The Lorentz group contains a closed discrete free subgroup on two generators\cite{sanov}. Inside it, a fixed countable-rank free subgroup $\Gamma$ acts by reversible exchanges of the compact sets. A selected compact set and all its translates are distinguished by tests in a countable basis. We store these tests in disjoint cosets of $\Gamma$, producing a closed set $B_s$ of Lorentz transformations. The assignment is $\Ob(s)=(\Gamma,B_s)$. A change of the selected compact set translates $B_s$ by an element of $\Gamma$; conversely, a translation matching both closed sets must lie in $\Gamma$ and match the selected sets. This proves the two directions of equation (\ref{eq:main}). The first closed set acts as a fixed marker, preventing unrelated group elements from identifying different geometries. Detailed construction, including the uniform atlas coding and Borel regularity, is given in the Supplementary Information.
+
+Although the representation is infinite, it is not merely a formal declaration that the isometry class exists. It is a specified Borel reduction to the continuous action of one concrete, locally compact group. The two-set encoding does not require recognizing the input manifold's topology, finding a special coordinate system or determining the class of Einstein solutions to which it belongs. Conversely, the group representation is not unique and makes no claim of optimality. The physically relevant content of the theorem is completeness of global metric classification, not a new local Lorentz symmetry.
+
+\section*{A limit independent of the classifier}
+Does the existence of a complete representation imply that a computer can always recognize equivalence? A metric supplied by an effective description is not required to be a finite list of rational coefficients. A program may give its components to any requested precision on compact coordinate regions, with effective derivative information. We ask for a total decision algorithm on valid inputs of this kind. It must terminate with the correct answer for every pair, including those that are exactly equal up to an isometry. The restriction to computable descriptions is essential; the obstruction below does not rely on noncomputable input data\cite{weihrauch,downey,melnikovnies}.
+
+Undecidability is known in several areas of physics and geometry, including wave evolution, the quantum many-body spectral gap and spaces of Riemannian metrics\cite{pour,cubitt,nabutovsky}. Relativistic supertasks concern the possibility of using spacetime to perform non-Turing computations\cite{etesi}. Here the question is different: what can an ordinary machine decide \emph{about} a spacetime whose geometry is effectively given?
+
+The decisive argument is a reduction from the halting problem\cite{turing,soare}. We construct an effective assignment $e\mapsto s_e$ from ordinary Turing-machine indices to analytic, Ricci-flat, geodesically complete metrics on $\R^4$, and use a fixed reference spacetime $s_{\mathrm{ref}}$. It satisfies
+\begin{equation}
+ e\in\HALT\quad\Longleftrightarrow\quad s_e\not\Iso s_{\mathrm{ref}}.
+ \label{eq:halt}
+\end{equation}
+Here $\HALT$ is the set of machines halting on blank input. The metric is generated uniformly from the machine's finite description, without knowing whether that machine halts. Its coefficients can be computed to arbitrarily high accuracy by finite simulation. The geometric distinction is exact and independent of coordinates. The explicit vacuum construction and its completeness proof are in Methods and Supplementary Section~6; its classical plane-wave geometry is well understood\cite{cahen,candela,holland}.
+
+Suppose there existed a universally correct, terminating decision procedure $A$ for spacetime isometry. By constructing the pair $(s_e,s_{\mathrm{ref}})$ and running $A$, one could answer whether an arbitrary machine halts. This contradicts Turing's theorem. In the constructed witness family the converse reduction also holds: its two isometry classes can be distinguished using a halting oracle. Thus restricted comparison has precisely the degree of the halting problem. For the full effective-input problem the reduction gives a lower bound, not an exact degree. Its logical role is to exclude a universal decision procedure.
+
+This argument never uses $\Ob$, the Lorentz group, the frame record or any other specific classification tool. The impossibility persists even if a wholly different representation is found, or the group is replaced by a larger or infinite-dimensional one. Any procedure that converted effective descriptions into data and then always terminated with a correct equivalence answer would provide the forbidden algorithm $A$. It is the relation being decided, not our representation of it, that produces the obstruction. On the other hand, a computable representation with undecidable equality or orbit membership is not excluded; neither are partial procedures, approximate comparisons or decision procedures restricted to narrower input languages.
+
+\section*{Discussion}
+The two theorems identify distinct boundaries of the problem of observables. The first removes the requirement of choosing a single invariant representative and restores complete geometric classification by a fixed group action. The second shows that the original equivalence relation, independently of how it is represented, lies beyond universal ordinary Turing decision in the effective-real input model. There is no contradiction between the conclusions. Borel definability permits countable exact operations for which an algorithm need not provide a finite terminating decision.
+
+These results also clarify the physical scope of the question. The impossibility theorem is not a statement that Einstein evolution executes a universal computer, that time evolution is generally unpredictable or that any comparison of actual measurements is undecidable. In the reduction the information is placed in an effective metric description; deciding its exact geometric equivalence requires distinguishing an exact zero. Conversely, the positive result does not construct operational measurements or quantum observables. Relational and quantum descriptions of gravity raise additional issues, including the algebra of diffeomorphism-invariant observables and gravitational dressing\cite{donnelly,brunetti}. The closed-set labels studied here have a specific mathematical role: they separate global metric isometry classes. They are not quantum operators.
+
+The historical search for complete gravitational observables has been motivated by the need to recognize the physical geometry independently of its description. The two boundaries identified here answer complementary aspects of this goal: one can retain the entire geometry without picking a canonical description, but one cannot turn that completeness into a universal exact computational decision. A more elegant classifier could change the representation of spacetime, but not the undecidability of the equivalence relation under the same input and decision requirements.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\small
+\bibitem{bergmann56} Bergmann, P. G. Introduction of ``true observables'' into the quantum field equations. \emph{Nuovo Cimento} \textbf{3}, 1177--1185 (1956).
+\bibitem{bergmann} Bergmann, P. G. Observables in general relativity. \emph{Rev. Mod. Phys.} \textbf{33}, 510--514 (1961).
+\bibitem{komar} Komar, A. Construction of a complete set of independent observables in the general theory of relativity. \emph{Phys. Rev.} \textbf{111}, 1182--1186 (1958).
+\bibitem{psc} Panagiotopoulos, A., Sparling, G. \& Christodoulou, M. Incompleteness theorems for observables in general relativity. \emph{Phys. Rev. Lett.} \textbf{131}, 171402 (2023).
+\bibitem{rovelli} Rovelli, C. Partial observables. \emph{Phys. Rev. D} \textbf{65}, 124013 (2002).
+\bibitem{dittrich} Dittrich, B. Partial and complete observables for canonical general relativity. \emph{Class. Quantum Grav.} \textbf{23}, 6155--6184 (2006).
+\bibitem{torre} Torre, C. G. Gravitational observables and local symmetries. \emph{Phys. Rev. D} \textbf{48}, R2373--R2376 (1993).
+\bibitem{khavkine} Khavkine, I. Local and gauge invariant observables in gravity. \emph{Class. Quantum Grav.} \textbf{32}, 185019 (2015).
+\bibitem{chaos} Dittrich, B., H\"ohn, P. A., Koslowski, T. A. \& Nelson, M. I. Can chaos be observed in quantum gravity? \emph{Phys. Lett. B} \textbf{769}, 554--560 (2017).
+\bibitem{fell} Fell, J. M. G. A Hausdorff topology for the closed subsets of a locally compact non-Hausdorff space. \emph{Proc. Am. Math. Soc.} \textbf{13}, 472--476 (1962).
+\bibitem{kechris} Kechris, A. S. \emph{Classical Descriptive Set Theory} (Springer, 1995).
+\bibitem{karlhede} Karlhede, A. A review of the geometrical equivalence of metrics in general relativity. \emph{Gen. Relativ. Gravit.} \textbf{12}, 693--707 (1980).
+\bibitem{coley} Coley, A., Hervik, S. \& Pelavas, N. Spacetimes characterized by their scalar curvature invariants. \emph{Class. Quantum Grav.} \textbf{26}, 025013 (2009).
+\bibitem{pravda} Pravda, V., Pravdov\'a, A., Coley, A. \& Milson, R. All space-times with vanishing curvature invariants. \emph{Class. Quantum Grav.} \textbf{19}, 6213--6236 (2002).
+\bibitem{gao} Gao, S. \& Kechris, A. S. \emph{On the Classification of Polish Metric Spaces Up to Isometry}. Mem. Am. Math. Soc. \textbf{161}, no. 766 (2003).
+\bibitem{hmt} Hallb\"ack, A., Malicki, M. \& Tsankov, T. Continuous logic and Borel equivalence relations. \emph{J. Symbolic Logic} \textbf{88}, 1725--1752 (2023).
+\bibitem{malicki} Malicki, M. Isomorphism of locally compact Polish metric structures. \emph{J. Symbolic Logic} \textbf{89}, 646--664 (2024).
+\bibitem{kechris24} Kechris, A. S. \emph{The Theory of Countable Borel Equivalence Relations} (Cambridge Univ. Press, 2024).
+\bibitem{bs} Bergfalk, J. \& Smythe, I. B. Manifold classification from the descriptive viewpoint. Preprint at \url{https://arxiv.org/abs/2512.24996} (2025).
+\bibitem{sanov} Sanov, I. N. A property of a representation of a free group. \emph{Dokl. Akad. Nauk SSSR} \textbf{57}, 657--659 (1947).
+\bibitem{weihrauch} Weihrauch, K. \emph{Computable Analysis: An Introduction} (Springer, 2000).
+\bibitem{downey} Downey, R. G. \& Melnikov, A. G. Computably compact metric spaces. \emph{Bull. Symbolic Logic} \textbf{29}, 170--263 (2023).
+\bibitem{melnikovnies} Melnikov, A. G. \& Nies, A. The classification problem for compact computable metric spaces. In \emph{The Nature of Computation. Logic, Algorithms, Applications} (CiE 2013), Lect. Notes Comput. Sci. \textbf{7921}, 320--328 (Springer, 2013).
+\bibitem{pour} Pour-El, M. B. \& Richards, J. I. The wave equation with computable initial data such that its unique solution is not computable. \emph{Adv. Math.} \textbf{39}, 215--239 (1981).
+\bibitem{cubitt} Cubitt, T. S., P\'erez-Garc\'ia, D. \& Wolf, M. M. Undecidability of the spectral gap. \emph{Nature} \textbf{528}, 207--211 (2015).
+\bibitem{nabutovsky} Nabutovsky, A. \& Weinberger, S. The fractal nature of Riem/Diff I. \emph{Geom. Dedicata} \textbf{101}, 1--54 (2003).
+\bibitem{etesi} Etesi, G. \& N\'emeti, I. Non-Turing computations via Malament--Hogarth space-times. \emph{Int. J. Theor. Phys.} \textbf{41}, 341--370 (2002).
+\bibitem{turing} Turing, A. M. On computable numbers, with an application to the Entscheidungsproblem. \emph{Proc. Lond. Math. Soc.} \textbf{42}, 230--265 (1937).
+\bibitem{soare} Soare, R. I. \emph{Turing Computability: Theory and Applications} (Springer, 2016).
+\bibitem{cahen} Cahen, M. \& Wallach, N. Lorentzian symmetric spaces. \emph{Bull. Am. Math. Soc.} \textbf{76}, 585--591 (1970).
+\bibitem{candela} Candela, A. M., Flores, J. L. \& S\'anchez, M. On general plane fronted waves. Geodesics. \emph{Gen. Relativ. Gravit.} \textbf{35}, 631--649 (2003).
+\bibitem{holland} Holland, J. \& Sparling, G. Sachs equations and plane waves II: isometries and conformal isometries. Preprint at \url{https://arxiv.org/abs/2405.12748} (2024).
+\bibitem{donnelly} Donnelly, W. \& Giddings, S. B. Diffeomorphism-invariant observables and their nonlocal algebra. \emph{Phys. Rev. D} \textbf{93}, 024030 (2016).
+\bibitem{brunetti} Brunetti, R., Fredenhagen, K. \& Rejzner, K. Quantum gravity from the point of view of locally covariant quantum field theory. \emph{Commun. Math. Phys.} \textbf{345}, 741--779 (2016).
+\end{thebibliography}
+
+\section*{Methods}
+\subsection*{Common space of presentations}
+We use the usual smooth Whitney embedding theorem to represent all of the allowed four-manifolds as embedded submanifolds of $\R^9$, without requiring an isometric embedding. A countable sequence of rational ambient boxes, smooth local graph maps and metric matrices presents the manifold and its tensor. Requiring exact compatibility on every overlap and connectedness of the countable overlap graph defines a Borel subset of a countable product of separable smooth-function spaces. Each presentation is valid for a unique presented geometry and every allowed geometry has at least one presentation. Supplementary Section~1 establishes both assertions; no selection of a representative of a diffeomorphism class is required.
+
+\subsection*{Intrinsic frame record}
+On the full frame bundle $P=\operatorname{Fr}(M)$, with local frame coordinates $(x,U)$ and tangent vector $(v,W)$, the forms are $\theta=U^{-1}v$ and $\omega_g=U^{-1}(W+\mathsf C_g(v)U)$, where $(\mathsf C_g(v))^a{}_b=\Gamma^a_{\mu b}v^\mu$. They define the positive-definite metric $h_g$. Let $d$ denote its length distance, extended by infinity between components. Define
+\[
+ \rho(p)=\min\{1,\sup\{r>0:\overline B_d(p,r)\text{ is compact}\}\}.
+\]
+The length density $1/\rho$ gives a proper distance $D$ on each component. Extend $D$ by infinity across components and put
+\[
+ \widehat D(p,q)=\min\{D(p,q),1+D(p,qJ)\},\qquad J=\operatorname{diag}(-1,1,1,1).
+\]
+This finite proper metric works whether the frame bundle is connected or has two components. It has the original frame-bundle topology. The four horizontal fields and sixteen vertical fields dual to the components of $(\theta,\omega_g)$ become complete after multiplication by $\rho$. Their rational-time words and $J$ reach a dense set from any root. The record $T_s(p)$ contains the $\widehat D$ and $d$ distances of all word endpoints, and the original metric entries in their frames, normalized into $Z=[0,1]^{\N}$. For the extended distance use $\ell(r)=r/(1+r)$ and $\ell(\infty)=1$. For real entries use $1/2+\arctan(r)/\pi$. The two distances are needed for global extension and smoothness, respectively. Equal records yield a unique natural isometry of rooted frame bundles. The chartwise path and flow approximations establishing joint Borel dependence, and the rooted equivalence proof, are given in Supplementary Sections~2 and~3.
+
+\subsection*{Eliminating the root}
+In the inverse image of each element of a fixed countable basis of $Z$, take components under finite chains of $\widehat D$-steps less than one. Retain the closures of their record images contained in the image of a bounded closed ball. These compact sets form an intrinsic nonempty countable family $\mathcal A_s$. A Borel rule selects a member $K_s$; reindexing words recovers the family from any one of its members. Reversible exchanges are defined by reciprocal enumeration tests. Supplementary Sections~4 and~5 construct the fixed free subgroup $\Gamma$ and its action. For a fixed basis $(V_n)$ of the compact hyperspace of records, the closed-set code is
+\[
+ \Ob(s)=(\Gamma,B_s),\qquad
+ B_s=\{\gamma a^n:\gamma\in\Gamma,\ n\geq0,\ \gamma^{-1}\cdot K_s\in V_n\}.
+\]
+Here $a$ is one of the two generators of the discrete Lorentz subgroup. The cosets are disjoint; translation of both sets enforces the intended orbit equivalence. The input and target are fixed standard Borel spaces even though the manifold varies.
+
+For a direct geometric test, fix a root $p$ in the source and a compact exhaustion $(C_m)$ of the target frame bundle. With any fixed compatible product metric $d_Z$ on records, the comparison is exactly
+\[
+ s\Iso t\quad\Longleftrightarrow\quad\exists m:\min_{q\in C_m}d_Z(T_s(p),T_t(q))=0.
+\]
+Compactness makes a zero minimum an attained match; the rooted equivalence gives the isometry. Neither this countable criterion nor the Borel construction is assumed to be a terminating algorithm.
+
+\subsection*{Effective inputs and the reduction}
+An effective metric name on $\R^4$ supplies arbitrarily precise compact-uniform approximations and continuity moduli for the coefficients and their derivatives through order two. The negative result holds on these inputs even if analyticity, Ricci flatness and geodesic completeness are promised. More general input representations are covered whenever they admit a uniform effective encoding of this subclass. We do not require an algorithm to check the promises.
+
+For machine $e$, let $\alpha_e=2^{-N-1}$ if it first halts on blank input at step $N$, and $\alpha_e=0$ otherwise. This is a uniformly computable real, by simulating for $k$ steps to achieve error at most $2^{-k}$. The witness is the metric
+\[
+ g_e=2\,du\,dv+dx^2+dy^2+\alpha_e(x^2-y^2)du^2.
+\]
+Its curvature components $R_{uxux}=-\alpha_e$, $R_{uyuy}=\alpha_e$ have zero transverse trace; all metrics are analytic and Ricci-flat. The geodesic equations give affine $u$, linear transverse equations with constant coefficients and an integrable remaining equation, so all are geodesically complete. They are flat exactly when the machine never halts. For positive parameters $\alpha,\beta$, the change $(u,v,x,y)\mapsto(cu,v/c,x,y)$ with $c=\sqrt{\alpha/\beta}$ pulls $g_\beta$ back to $g_\alpha$. Thus the witness has exactly two isometry classes and its comparison has the halting degree. Supplementary Section~6 gives the exact computation and both oracle reductions. This construction is a witness against the universal decision problem, not a limitation of the classification theorem to waves.
+
+\textbf{Data availability.} No observational or experimental data are used. All definitions and analytic proofs needed for the two principal results are supplied in this Article and the Supplementary Information.
+
+\textbf{Code availability.} This is an analytic study. Earlier finite symbolic checks and research notes are archived at \url{https://github.com/youn34756-ship-it/PC-42/tree/generalized-complete-observables/generalized-observables}. No finite test evaluates the infinite orbit code or establishes the universal theorems.
+
+\textbf{AI assistance.} ChatGPT assisted with exploratory mathematical derivations and manuscript preparation. The author is responsible for reviewing and verifying the arguments and conclusions.
+
+\textbf{Acknowledgements, funding, author contributions and competing interests.} To be confirmed by the author before submission.
+
+\textbf{Additional information.} Supplementary Information accompanies this manuscript. Correspondence to Jing-Hong Han (contact details to be confirmed).
+
+\end{document}
