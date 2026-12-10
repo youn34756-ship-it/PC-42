@@ -1,0 +1,12 @@
+Explicit universal-sequence occurrence tests: 510
+Finite schedule [] central 65 bits = one shift, verified.
+Finite schedule [1] central 65 bits = one shift, verified.
+Finite schedule [2, 5, 8] central 65 bits = one shift, verified.
+Finite schedule [1, 2, 3, 6, 12] central 65 bits = one shift, verified.
+Infinite-event example: first 24 forced negative-index ones verified (finite prefix only).
+Cardinal interpolation integer values and first derivatives: 11 exact tests.
+Profile markers: p(m)=1; p_second(m)=2 eps pi^2 (2+bit); p_third(m)=12 eps pi^3.
+Generic metric: determinant -1; all 16 Ricci entries vanish; 8 nonzero curvature entries.
+R_uxux = -p(u); R_uyuy = p(u); partial_v parallel; transverse geodesic equations linear.
+Affine null-coordinate pullback: all 16 identities verified.
+All finite exact regressions passed.
