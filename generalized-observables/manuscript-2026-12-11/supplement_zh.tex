@@ -1,0 +1,207 @@
+\documentclass[12pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=25mm,includefoot]{geometry}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setCJKmainfont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2}]{NotoSerifCJK-Regular.ttc}
+\setCJKmonofont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2]{NotoSansCJK-Regular.ttc}
+\setCJKsansfont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,BoldFeatures={FontIndex=2}]{NotoSansCJK-Regular.ttc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,caption}
+\usepackage{setspace}
+\usepackage[super,sort&compress,comma]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setstretch{1.20}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\ctexset{section={format=\large\bfseries,beforeskip=12pt,afterskip=6pt},subsection={format=\normalsize\bfseries,beforeskip=10pt,afterskip=4pt}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\DeclareCaptionLabelSeparator{barsep}{\enspace|\enspace}
+\captionsetup{font=small,labelfont=bf,labelsep=barsep}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\G}{\mathrm{SO}^{+}(1,3)}
+\newcommand{\GL}{\mathrm{GL}(4,\R)}
+\newcommand{\Fell}{\mathcal F}
+\newcommand{\Iso}{\simeq_{\mathrm{diff}}}
+\newcommand{\Ob}{\mathcal O}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TOT}{\mathrm{TOT}}
+\newcommand{\HALT}{\mathrm{HALT}}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\bibnumfmt}[1]{#1.}
+\hypersetup{pdftitle={时空的完备分类与计算的极限},pdfauthor={Jing-Hong Han}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\pagestyle{plain}
+\renewcommand{\theequation}{S\arabic{equation}}
+\noindent{\LARGE\bfseries 补充材料\par}
+\vspace{4pt}
+\noindent{\large 时空的完备分类与计算的极限\par}
+\vspace{6pt}
+\noindent Jing-Hong Han
+
+\section*{主要结论}
+本文的范围是所有非空、连通、Hausdorff、第二可数、无边界的四维光滑流形，赋予符号为 $(-,+,+,+)$ 的光滑洛伦兹度规。令 $\mathcal S$ 表示下文构造的统一标准 Borel 表示空间，$s\Iso t$ 表示全局度规等距。以 $G=\G$ 及其 Fell 超空间 $\Fell(G)$，第一个定理为
+\begin{equation}
+ \Ob:\mathcal S\longrightarrow\Fell(G)^2\ \text{为 Borel 映射},\qquad
+ s\Iso t\ \Longleftrightarrow\ \exists\Lambda\in G:\Ob(t)=\Lambda\cdot\Ob(s).
+ \label{eq:main}
+\end{equation}
+它在推广意义下回答了文献\citealp{psc}中局部紧群的存在性问题。普通 Borel 不变量的障碍仍然成立。构造借鉴局部紧结构的描述集合论分类\cite{gao,hmt,malicki,kechris24}，但需要在底流形拓扑变化时依然忠实的统一洛伦兹表示。第二个定理通过统一停机归约，排除有效度规输入上的任何总的精确判定算法。两个证明互不依赖。
+
+\section*{1. 时空的标准 Borel 表示空间}
+由光滑 Whitney 嵌入定理，所述范围内的每个流形都可以光滑嵌入 $\R^9$\cite{lee}，不要求等距嵌入。在每一点，总有向四个环境坐标轴的投影在切空间上的限制非奇异。隐函数定理于是将嵌入流形局部表示为光滑图像。缩小该点附近的乘积邻域，选择有理开盒 $R_i=B_i\times C_i$（坐标按照所选轴排列），使其与嵌入流形的交恰为整个基底盒 $B_i\subset\R^4$ 上取值于 $C_i\subset\R^5$ 的图像。这样的盒覆盖流形：先选择图像邻域，在其中缩小横向盒，然后缩小基底盒使图像留在横向盒内。第二可数性提供可数子覆盖；若覆盖有限则可重复列举。
+
+一个表示由这些离散的盒和坐标轴选择、光滑函数 $f_i:B_i\to C_i$ 及具有指定符号的光滑对称度规矩阵 $g_i:B_i\to\operatorname{Sym}(4,\R)$ 的序列组成。令 $x_i(z)=(z,f_i(z))$ 按所指定的环境坐标顺序排列，$\pi_i$ 为向所选四轴的投影。对于每个有序对 $(i,j)$ 及满足 $x_i(z)\in R_j$ 的 $z\in B_i$，要求
+\begin{align}
+ \phi_{ji}(z)&=\pi_j x_i(z), & x_j(\phi_{ji}(z))&=x_i(z),\\
+ g_i(z)&=D\phi_{ji}(z)^T g_j(\phi_{ji}(z))D\phi_{ji}(z).\label{eq:overlap}
+\end{align}
+另要求可数重叠图连通，其中当某个 $x_i(z)$ 位于 $R_j$ 时连接一条边。因为两个方向的有序对均受检验，重叠区域的过渡映射互为光滑逆映射。环境空间中的并集 $M=\bigcup_i x_i(B_i)$ 满足 $M\cap R_i=x_i(B_i)$，故图像给出相对开光滑坐标图。度规矩阵拼接为光滑张量。子空间为 Hausdorff、第二可数；由于每个坐标图连通且开，重叠图连通等价于流形连通。反过来，每个时空的嵌入图像坐标图恰好提供这样的表示。并不要求嵌入流形是环境空间中的闭集。
+
+对于每个固定的离散盒选择，在两个光滑函数空间上赋予紧集上的光滑收敛拓扑（包含所有阶导数）。它们是可分 Fréchet 空间。对离散选择取可数不交并，再对 $i$ 取可数乘积，所得空间是标准 Borel 空间。有效表示构成 Borel 子集。取值位于 $C_i$ 等价于在 $B_i$ 的每个固定紧致穷竭成员上，到补集的距离有严格正的最小值；非退化等价于这些紧集上 $|\det g_i|$ 的最小值严格为正。这些最小值可以利用可数稠密集检验，度规符号在连通的 $B_i$ 内由一个有理点确定。对于重叠条件，在开域 $\{z:x_i(z)\in R_j\}$ 的每个有理点检验式\eqref{eq:overlap}。光滑函数及其导数在可变坐标处的联合求值是 Borel 的，连续性将恒等式推广到整个开域。重叠图的边有有理点见证，连通性是从顶点零出发通过有限链到达每个顶点的可数条件。这些检验给出标准 Borel 性。这是一个表示空间而非商空间，并未假定拓扑识别算法或代表元选择定理。
+
+\section*{2. 具有紧闭球性质的标架几何及 Borel 性}
+令 $P=\operatorname{Fr}(M)$ 为全标架丛，其点是线性同构 $u:\R^4\to T_x M$。在局部坐标 $p=(x,U)$ 下，典范形式在切向量 $(v,W)$ 上为 $\theta=U^{-1}v$、$\omega_g=U^{-1}(W+\mathsf C_g(v)U)$，其中 $(\mathsf C_g(v))^a{}_b=\Gamma^a_{\mu b}v^\mu$。它们给出从每个切空间到 $\R^4\oplus\mathfrak{gl}(4,\R)$ 的线性同构，并定义
+\begin{equation}
+ h_g=|\theta|^2+|\omega_g|_F^2.\label{eq:h}
+\end{equation}
+任意时空等距映射的自然提升保持两种形式。右乘 $J=\operatorname{diag}(-1,1,1,1)$ 保持 $h_g$，因为两种形式分别变为 $J^{-1}\theta$ 与 $J^{-1}\omega_gJ$。全标架丛至多有两个连通分支：利用平行移动提升基底路径，再在纤维内利用 $\mathrm{GL}^+(4,\R)$ 连接，或者施加 $J$ 后连接。如果存在两个分支，$J$ 将它们互换。无须选取定向。
+
+令 $d$ 为 $h_g$ 在每个分支上的长度距离，不同分支之间取无穷大。定义
+\begin{equation}
+ \rho(p)=\min\{1,\sup\{r>0:\overline B_d(p,r)\text{ 为紧集}\}\},\quad
+ D(p,q)=\inf_{c:p\to q}\int_c\frac{|\mathrm dc|_{h_g}}{\rho(c)}.\label{eq:proper}
+\end{equation}
+不同分支之间令 $D=\infty$。局部紧致性给出 $\rho>0$。球包含关系给出分支内 $|\rho(p)-\rho(q)|\leq d(p,q)$：如果以 $q$ 为中心的较小闭球的半径加上 $d(p,q)$ 小于以 $p$ 为中心的紧闭球半径，则较小闭球包含于紧闭球内。重标度后的长度距离保持原拓扑，不小于 $d$，并满足 $|\log\rho(p)-\log\rho(q)|\leq D(p,q)$。因此，对于 $D$-Cauchy 序列的尾部，$\rho\geq c>0$，且足够靠后的尾部位于以其中一项为中心、半径小于 $c/2$ 的紧闭 $d$ 球内。该球中的收敛子序列也在 $D$ 拓扑下收敛。这证明了完备性；长度空间的 Hopf--Rinow 定理给出每个分支的紧闭球性质\cite{burago}。
+
+定义有限距离
+\begin{equation}
+ \widehat D(p,q)=\min\{D(p,q),1+D(p,qJ)\}.\label{eq:dhat}
+\end{equation}
+由分支性质可知它有限。三角不等式由 $D$ 的 $J$ 不变性及零次或一次 $J$ 移动的代价相加得到（两次移动抵消）。对称性与正性显然成立。在小于一的距离范围内，它等于真正的分支距离 $D$；其半径 $r$ 的闭球是以 $p$ 为中心、半径 $r$ 的分支内闭 $D$ 球，与在 $r\geq1$ 时以 $pJ$ 为中心、半径 $r-1$ 的闭 $D$ 球的并。二者均为紧集，所以 $\widehat D$ 完备、具有紧闭球性质且保持原拓扑。自然提升保持这些距离并与 $J$ 交换。
+
+为证明对表示的 Borel 依赖，在第 $i$ 个坐标图内以 $(i,z,U)$ 表示标架。当且仅当 $x_i(z)\in R_j$ 时能够转移到图 $j$，且新坐标为 $(j,\phi_{ji}(z),D\phi_{ji}(z)U)$。这些是联合 Borel 操作。可数稠密标架点来自全部坐标图中的有理基底坐标及有理可逆矩阵。取递增紧致穷竭 $C_m$，由前有限个坐标图中内部闭基底盒与 $\|U\|_F$、$\|U^{-1}\|_F$ 有界的紧集像的有限并构成，令其内部穷竭 $P$。成员关系通过坐标图过渡和有限坐标条件进行 Borel 检验。
+
+对于任意两个已表示的端点，考虑稠密标架顶点的有限序列，加入两个端点，并为每对相邻点选择一个坐标图。若在所选坐标图内合法，则以直线坐标线段连接两点。合法性是 Borel 条件（特别是线段上的矩阵行列式绝对值须有正最小值）。合法线段长度是 Riemann 和的极限；非法路径长度取无穷。对这些可数路径取下确界恰为 $d$。实际上，任何分段光滑路径都可以细分为位于相对紧坐标邻域中的若干段，再以充分细的多边形段逼近，并把公共顶点扰动到所需开重叠区域内的稠密标架点。度量在紧邻域上一致连续，保证长度收敛。不同分支之间没有合法路径。因此扩展距离 $d$ 联合 Borel。
+
+紧致半径函数等价地表示为
+\begin{equation}
+ \rho(p)=\min\{1,\sup_m\inf_{z\notin C_m}d(p,z)\}.\label{eq:exit}
+\end{equation}
+下确界利用开补集中的稠密标架顶点。紧闭球包含于某个穷竭成员的内部；反过来，半径小于退出距离的闭球包含于紧致穷竭集。这证明了公式。因此 $\rho$ 是 Borel 的。对于连续正密度 $1/\rho$ 采用同一取路径下确界的论证，证明 $D$ 是 Borel 的，再由式\eqref{eq:dhat} 得到 $\widehat D$ 的 Borel 性。对固定表示，这些距离在端点上连续（$d,D$ 采用扩展值拓扑），而 $\rho$ 在局部标架坐标中局部 Lipschitz。
+
+\section*{3. 完备的根化记录}
+与 $(\theta,\omega_g)$ 分量对偶的二十个全局向量场在局部表示为
+\begin{equation}
+ H_i(x,U)=(Ue_i,-\mathsf C_g(Ue_i)U),\qquad V_{ab}(x,U)=(0,UE_{ab}),\label{eq:fields}
+\end{equation}
+其中 $E_{ab}$ 为初等矩阵。它们张成每个切空间，且具有单位 $h_g$ 范数。乘以 $\rho$ 重标度。所得局部 Lipschitz 向量场具有单位 $D$ 速度，因而完备：任意有限时间解留在一个紧 $D$ 球内，由局部常微分方程延拓定理可延拓。记其流为 $\Phi_j^t$。它们在等距映射的自然提升下具有自然性。
+
+对于固定有理 $t$，流对表示与已表示标架联合 Borel。在每个标架坐标图中取可数个闭包为紧集的有理内部开坐标盒及较大的、闭包仍包含于该图内的邻域，选固定光滑截断函数使其在内部盒上等于一。将乘以截断函数后的向量场零延拓到 $\R^{20}$。对固定表示，该向量场全局 Lipschitz 且具有紧支撑；借助收敛的 Euler 逼近，其流对数据 Borel。枚举从零到 $t$ 的区间的有理分割和相应盒的有限序列。在每个子区间使用对应的截断流，检验整条轨迹是否留在内部开盒中，然后在端点切换坐标图。该检验是 Borel 的，因为轨迹到补集距离的最小值必须严格为正，连续性允许在包含端点的有理时间稠密集上取下确界。真实轨迹紧致，故存在成功的有限分割。由唯一性，任一成功序列均给出真实轨迹；选择第一个即可。负 $t$ 使用反向时间。这样，无须全局坐标图便得到了全局流的 Borel 性。对每个固定表示，流对时间和初始标架联合连续。
+
+令 $W$ 为有理时间流与 $J$ 的全部有限组合词的固定可数枚举，包括恒等词，记 $p_w=w(p)$。未缩放的光滑向量场张成切空间，故由逆函数定理，局部实时间组合能够到达开邻域。它们的可达轨道将每个连通分支划分为开集，所以每个分支都是一个轨道。由于 $\rho$ 在任何有限未缩放流线段的紧像上严格为正，可对该线段作有限时间的重参数化以得到重标度向量场的流。由连续性，以有理时间逼近实时间。必要时通过 $J$ 到达另一分支，证明组合词终点在 $P$ 内稠密。
+
+令 $Z=[0,1]^{\N}$ 并固定带可求和权重的乘积度量 $d_Z$。根化记录 $T_s(p)$ 列出全部条目
+\begin{equation}
+ \big(\ell(\widehat D(p_w,p_v)),\ \ell(d(p_w,p_v)),\ b(g_{x_w}(u_w e_i,u_w e_j))\big)_{w,v,i,j},\label{eq:root}
+\end{equation}
+其中 $\ell(r)=r/(1+r)$、$\ell(\infty)=1$，且 $b(r)=1/2+\arctan(r)/\pi$。它联合 Borel，并对固定 $s$ 在根 $p$ 上连续；每种拓扑均使用同一枚举。
+
+\textbf{根化等价性。} 若两个根化时空通过将根相互对应的映射等距，自然性给出相等记录。反过来，记录相等使得 $p_w\mapsto q_w$ 在稠密词轨道上定义良好的 $\widehat D$ 等距映射；完备性给出两个标架丛之间唯一的满射 $\widehat D$ 等距映射 $\Psi$。扩展 $d$ 的相等及连续性表明该映射将各连通分支满射到连通分支并保持原 $h_g$ 长度距离。由 Myers--Steenrod 定理，它在各分支上光滑且为 $h_g$ 等距映射\cite{leeriem}。词组合给出它在稠密集上与有理时间流及 $J$ 交换，因而处处交换；由时间连续性，全部实时间流恒等式成立。保持 $d$ 与紧致性意味着保持 $\rho$。对重标度流恒等式在零时刻求导并除以 $\rho$，得到 $\Psi_*H_i=H_i'$ 及 $\Psi_*V_{ab}=V'_{ab}$。未缩放垂直流 $U\mapsto U\exp(tE_{ab})$ 由逆函数定理及连通性生成 $\GL$ 的恒等分支，加入 $J$ 生成整个 $\GL$。于是 $\Psi$ 对整个标架右作用等变，并下降为底流形之间的光滑微分同胚 $\phi$；对 $\Psi^{-1}$ 作同样论证得到光滑逆映射。水平恒等式给出 $d\phi_x(ue_i)=\Psi(u)e_i$。Gram 分量由稠密性与连续性处处相等，故 $\phi^*g'=g$。恒等词保证根相互对应。这一证明适用于不同底流形拓扑。最后，在 $v(p)$ 处的记录由对所有词 $w$ 重新编号为 $wv$（先 $v$ 后 $w$）得到。由此可从一份记录获取全部词终点的根化记录。
+
+\section*{4. 消除标架的任意选择}
+紧致补丁论证是将文献\citealp{hmt}中局部类型的方法应用到本文的带根标架记录上；更一般的局部紧度量结构分类见文献\citealp{malicki}。固定表示 $s$，记 $f(p)=T_s(p)$。令 $(U_j)$ 为 $Z$ 的固定可数有理开柱集基。在每个 $f^{-1}(U_j)$ 中，当两点的 $\widehat D$ 距离小于一时连接一条边。有限链分支都是开集，而且至多可数，因为每个分支都包含稠密词轨道中的点。对分支 $C$ 定义 $K_C=\overline{f(C)}$，闭包取于 $Z$。仅当 $K_C$ 包含于某个有界闭 $\widehat D$ 球的像中时才保留它。这就定义了由非空紧致补丁构成的可数族 $\mathcal A_s$。定义具有内禀性，且每个保留补丁中的签名都在该时空实际实现。由带根等价性，不等距度规的 $\mathcal A_s$ 与 $\mathcal A_t$ 互不相交，等距度规则具有相同的族。
+
+为了证明 $\mathcal A_s$ 非空，固定 $p$，并定义 $q(z)=\min\{\widehat D(p,w):f(w)=f(z)\}$。该纤维非空且闭，所以紧闭球性质保证最小值存在。带根等价性将纤维识别为自然提升的时空等距映射在 $z$ 上的轨道。将 $z$ 移到一个达到最小距离的标架，会把任意 $z'$ 移到距该标架不超过 $\widehat D(z,z')$ 的位置。交换 $z,z'$ 得到 $q$ 的 1-Lipschitz 性质。紧集 $f(\{z:\widehat D(p,z)\leq2,\ q(z)\geq1\})$ 不包含 $f(p)$。选择包含 $f(p)$ 且与该紧集不相交的 $U_j$。对于从 $p$ 出发、每一步长度小于一且位于 $f^{-1}(U_j)$ 中的任意有限链，归纳可得 $q<1$：将链中前一个标架移至距 $p$ 小于一的位置，那么下一个标架将距 $p$ 小于二，且其签名不变。若下一个标架满足 $q\geq1$，它的签名就会属于被排除的集合，矛盾。因此 $f(C)$ 包含于紧集 $f(\overline B_{\widehat D}(p,1))$，其闭包也被保留。
+
+为了给出显式 Borel 枚举，使用以第一个基底坐标图的有理中点处的单位标架为根的词顶点，在选定的柱集内连接距离小于一的顶点。严格的开条件保证每条真实有限链都可用词顶点逼近。可达性是可数个有限路径测试的并，可达词顶点在相应有限链分支中稠密。补丁是其签名的闭包，与开柱集是否相交是一个可数存在性测试。保留条件等价于
+\begin{equation}
+ \exists m\geq1\ \forall w\text{ 可达}:\quad
+ \inf_{v:\widehat D(p,p_v)<m}d_Z(f(p_w),f(p_v))=0.
+ \label{eq:retain}
+\end{equation}
+开 $m$ 球的闭包的像为紧集，并等于其中词顶点签名的闭包。任一有界球都包含在某个更大的此类开球内。因此式\eqref{eq:retain}恰为保留测试，且为 Borel 条件。在固定枚举中选择第一个被保留的柱集--顶点对，就得到 $K_s$。枚举全部补丁时，用已选补丁填充无效位置。
+
+令 $Y$ 为 $Z$ 的非空紧集超空间。从 $K\in Y$ 中选出一个签名：采用直径趋于零的嵌套闭有理柱盒，每次选择与当前盒和 $K$ 的紧致交集相交的第一个盒。由紧致性，得到唯一签名；借助闭集相交测试，选择是 Borel 的。若补丁属于 $\mathcal A_s$，则该签名在某个标架上实际实现。词的重新编号恒等式给出全部词顶点之间的距离及其签名；在这些数据上运行上述枚举，就能从任意一个补丁恢复恰好 $\mathcal A_s$ 的成员。记得到的 Borel 函数为 $e_i(K)$。对于无效输入，不必识别其是否来自真实几何，相同的数值图与闭包测试依然有定义；若不存在被保留的位置，则使用 $K$ 本身。所有距离比较都可以在归一化距离坐标内进行。这些默认值使映射在整个 $Y$ 上为全定义 Borel 映射，且不影响有效输入。
+
+\section*{5. 洛伦兹群轨道编码}
+固定 $Y$ 的可数开集基 $(V_l)$。对于每个三元组 $(i,j,l)$，定义对合 $s_{ijl}$ 如下。如果 $K\in V_l$、$L=e_i(K)\notin V_l$ 且 $e_j(L)=K$，则将 $K$ 映到 $L$。如果 $K\notin V_l$、$L=e_j(K)\in V_l$ 且 $e_i(L)=K$，也将 $K$ 映到 $L$。否则保持 $K$ 不变。两种发生移动的情形互为逆操作，故它们在整个 $Y$ 上给出 Borel 对合。这些对合保持每个有效族 $\mathcal A_s$。任意两个不同的成员都有相互枚举的指标，且可用一个基开集分离；因而只需一个对合就能交换它们。轨道正好是 $\mathcal A_s$。
+
+为实现群作用，采用 Sanov 的自由子群构造\cite{sanov}。令 $a,b$ 分别为
+\begin{equation}
+ A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&0\\2&1\end{pmatrix}
+ \label{eq:ab}
+\end{equation}
+在 $G$ 中的像。该表示通过 $\mathrm{PSL}(2,\R)$ 对对称矩阵 $S=\left(\begin{smallmatrix}t+x&y\\y&t-x\end{smallmatrix}\right)$ 的作用 $S\mapsto ASA^T$ 或 $BSB^T$ 实现，保持最后一个空间坐标不变。行列式 $t^2-x^2-y^2$ 保持不变，该表示对应这个三维子空间上的保时向固有洛伦兹群。两个生成元自由生成离散群 $\Delta$：在实射影直线上，$k\ne0$ 时 $A^k$ 将区间 $|x|<1$ 映入 $|x|>1$，而 $B^k$ 将 $|x|>1$（包括无穷远点）映入 $|x|<1$。乒乓引理给出自由性；整数矩阵性质以及与 $\mathrm{SO}^+(1,2)$ 的拓扑同构给出离散性和闭性。由 $a^jba^{-j}$（$j\geq0$）生成的子群 $\Gamma$ 根据约化词标准形式是以这些元素为生成元的自由群，且闭离散。将生成元与对合的三元组一一对应。诱导的 $Y$ 上作用在有效补丁上的轨道为 $\mathcal A_s$。$\Delta$ 中 $a$ 的指数和在 $\Gamma$ 上恒为零，所以陪集 $\Gamma a^n$ 两两不相交。
+
+定义闭集编码为
+\begin{equation}
+ B_s=\{\gamma a^n:\gamma\in\Gamma,\ n\geq0,\ \gamma^{-1}\cdot K_s\in V_n\},\qquad
+ \Ob(s)=(\Gamma,B_s).\label{eq:observable}
+\end{equation}
+式\eqref{eq:observable}给出闭离散群 $\Delta$ 的一个闭子集。每个带索引的成员测试都是 Borel 测试。与 $G$ 中开集相交的测试是成员测试的可数并；避开紧集的测试只涉及 $\Delta$ 中有限个点。因而 $\Ob$ 关于 Fell 拓扑是 Borel 的。如果 $s\Iso t$，选定的补丁属于同一轨道，可写成 $K_t=\Lambda\cdot K_s$（$\Lambda\in\Gamma$），式\eqref{eq:observable}给出 $B_t=\Lambda B_s$。反过来，平移后的观测量相等迫使 $\Lambda\Gamma=\Gamma$，从而 $\Lambda\in\Gamma$。逐层比较 $a^n$ 是否属于对应集合，得到对于所有 $n$，$K_t\in V_n$ 当且仅当 $\Lambda\cdot K_s\in V_n$。开集基可分离点，故 $K_t=\Lambda\cdot K_s$。两个族共享一个实际实现的签名，由带根等价性有 $s\Iso t$。式\eqref{eq:main}由此得证。将子群嵌入庞加莱群的零平移部分，相同构造依然有效。
+
+如果输入包含时向，则在根化记录中加入对第一个标架向量的标记：当该向量类时时取 $-g(ue_1,ue_1)$ 的带符号平方根（未来为正、过去为负），否则取零，并归一化至 $[0,1]$。这一标记跨越零锥连续。各坐标图中相容的光滑未来类时向量场以 Borel 方式编码时向。带标记记录相等意味着保持未来光锥。类似地，可以通过全标架相对于指定时空定向的符号记录定向，该标记局部常值。其余论证不变。这些是可选的细化，而非主定理的假设。
+
+\section*{6. 等价关系的不可判定性}
+在给出归约之前明确输入模型。$\R^4$ 上度规的有效描述提供系数及其直至二阶导数在紧集上一致的逼近，以及在有理紧盒上的有效模量\cite{weihrauch,downey}。度规符号与非退化性为预先保证的条件。下文的见证族的系数是坐标多项式，具有统一可计算的实系数和有效界，所以每个输入均满足前提。对于任何允许统一有效编码这些名称的输入语言，同一障碍也成立，包括提供全部阶导数的名称。我们并未断言每一种受限的有限符号语言都具有不可判定性。
+
+对编号为 $e$ 的机器，定义
+\begin{equation}
+ \alpha_e=\begin{cases}2^{-N-1},&\text{在空白输入上首次于第 }N\text{ 步停机},\\0,&\text{在空白输入上永不停机}.\end{cases}
+ \label{eq:alpha}
+\end{equation}
+这一实数无须停机预言机即可统一计算：运行机器 $k$ 步；若停机则返回已知值，否则返回零。尚未发现的正值（如果存在）小于 $2^{-k}$。在坐标 $(u,v,x,y)$ 上定义
+\begin{equation}
+ g_{\alpha}=2\,du\,dv+dx^2+dy^2+\alpha(x^2-y^2)du^2,\qquad \alpha\geq0.\label{eq:wave}
+\end{equation}
+$u,v$ 块的行列式为 $-1$，故对于每个 $\alpha$，度规均非退化且具有洛伦兹符号。这一常数轮廓族属于经典的洛伦兹对称平面波\cite{cahen,candela,holland}。我们仅将其用作普遍判定问题的见证，不声称其已知几何分类是新结果。
+
+令 $H=\alpha(x^2-y^2)$，逆度规的 $u,v$ 块为 $\left(\begin{smallmatrix}0&1\\1&-H\end{smallmatrix}\right)$。除下标对称性外，唯一非零的 Christoffel 符号为
+\[
+ \Gamma^x_{uu}=-\alpha x,\quad \Gamma^y_{uu}=\alpha y,\quad
+ \Gamma^v_{ux}=\alpha x,\quad \Gamma^v_{uy}=-\alpha y.
+\]
+采用约定 $R^a{}_{bcd}=\partial_c\Gamma^a_{db}-\partial_d\Gamma^a_{cb}+\Gamma^a_{ce}\Gamma^e_{db}-\Gamma^a_{de}\Gamma^e_{cb}$，独立的横向曲率分量为 $R_{uxux}=-\alpha$ 与 $R_{uyuy}=\alpha$，其余分量由曲率对称性决定或为零。两者迹为零，故 $R_{ab}=0$。度规是解析的。每条仿射参数化测地线满足
+\[
+ \ddot u=0,\quad\ddot x=\alpha\dot u^2x,\quad
+ \ddot y=-\alpha\dot u^2y,\quad
+ \ddot v=-2\alpha\dot u(x\dot x-y\dot y).
+\]
+第一个方程使 $\dot u$ 为常数。接下来两个是常系数线性方程，具有全局解。最后一个方程在每个有限仿射区间上具有连续强迫项，可以积分两次。全部测地线均可沿两个方向延拓至任意仿射时间。因此族中每个度规均解析、真空且测地完备。当 $\alpha=0$ 时，度规是零坐标中的 Minkowski 度规；当 $\alpha>0$ 时，其曲率张量非零。对于 $\alpha,\beta>0$，取 $c=\sqrt{\alpha/\beta}$，全局微分同胚 $(u,v,x,y)\mapsto(cu,v/c,x,y)$ 将 $g_\beta$ 拉回为 $g_\alpha$。所以恰有两个全局等距类。
+
+令 $s_e=(\R^4,g_{\alpha_e})$，并取固定参考时空 $s_{\rm ref}=(\R^4,g_0)$。由式\eqref{eq:alpha}，$g_{\alpha_e}$ 的系数和导数可以通过有限模拟，在紧盒上统一逼近至任意指定精度。特别是，从机器编号到其度规名称的程序的映射可计算。由曲率计算，
+\begin{equation}
+ e\in\HALT\quad\Longleftrightarrow\quad s_e\not\Iso s_{\rm ref}.
+ \label{eq:halt}
+\end{equation}
+任何能够判定这些有效名称全局等距性的普通算法，都可以通过将其在 $(s_e,s_{\rm ref})$ 上的答案取反来判定 $\HALT$。图灵的不可判定性定理排除了这一点\cite{turing,soare}。反过来，停机预言机查询两个编号即可确定每个度规所属的两个类别之一，进而判定其是否等距。以机器编号为索引的见证族恰具有图灵度 $\mathbf 0'$；普遍问题至少同样困难。这一归约不确定普遍问题的精确图灵度。整个论证并未使用正面构造的任何部分：改变分类器、目标群或数学实现都不能改变式\eqref{eq:halt}。在相同有效输入上，总是终止的判定仍然不可能。
+
+两个结论均由解析论证给出；有限数值检验和假设预言机均未被用来代替证明。特别地，反面定理未建立由有限指定初始数据出发的爱因斯坦演化的不可判定性，而是关于给定有效度规的精确全局等距判定。
+
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\small
+\bibitem{psc} Panagiotopoulos, A., Sparling, G. \& Christodoulou, M. Incompleteness theorems for observables in general relativity. \emph{Phys. Rev. Lett.} \textbf{131}, 171402 (2023).
+\bibitem{gao} Gao, S. \& Kechris, A. S. \emph{On the Classification of Polish Metric Spaces Up to Isometry}. Mem. Am. Math. Soc. \textbf{161}, no. 766 (2003).
+\bibitem{hmt} Hallb\"ack, A., Malicki, M. \& Tsankov, T. Continuous logic and Borel equivalence relations. \emph{J. Symbolic Logic} \textbf{88}, 1725--1752 (2023).
+\bibitem{malicki} Malicki, M. Isomorphism of locally compact Polish metric structures. \emph{J. Symbolic Logic} \textbf{89}, 646--664 (2024).
+\bibitem{kechris24} Kechris, A. S. \emph{The Theory of Countable Borel Equivalence Relations} (Cambridge Univ. Press, 2024).
+\bibitem{lee} Lee, J. M. \emph{Introduction to Smooth Manifolds}, 2nd edn (Springer, 2013).
+\bibitem{burago} Burago, D., Burago, Y. \& Ivanov, S. \emph{A Course in Metric Geometry} (American Mathematical Society, 2001).
+\bibitem{leeriem} Lee, J. M. \emph{Introduction to Riemannian Manifolds}, 2nd edn (Springer, 2018).
+\bibitem{sanov} Sanov, I. N. A property of a representation of a free group. \emph{Dokl. Akad. Nauk SSSR} \textbf{57}, 657--659 (1947).
+\bibitem{weihrauch} Weihrauch, K. \emph{Computable Analysis: An Introduction} (Springer, 2000).
+\bibitem{downey} Downey, R. G. \& Melnikov, A. G. Computably compact metric spaces. \emph{Bull. Symbolic Logic} \textbf{29}, 170--263 (2023).
+\bibitem{cahen} Cahen, M. \& Wallach, N. Lorentzian symmetric spaces. \emph{Bull. Am. Math. Soc.} \textbf{76}, 585--591 (1970).
+\bibitem{candela} Candela, A. M., Flores, J. L. \& S\'anchez, M. On general plane fronted waves. Geodesics. \emph{Gen. Relativ. Gravit.} \textbf{35}, 631--649 (2003).
+\bibitem{holland} Holland, J. \& Sparling, G. Sachs equations and plane waves II: isometries and conformal isometries. Preprint at \url{https://arxiv.org/abs/2405.12748} (2024).
+\bibitem{turing} Turing, A. M. On computable numbers, with an application to the Entscheidungsproblem. \emph{Proc. Lond. Math. Soc.} \textbf{42}, 230--265 (1937).
+\bibitem{soare} Soare, R. I. \emph{Turing Computability: Theory and Applications} (Springer, 2016).
+\end{thebibliography}
+
+\end{document}
