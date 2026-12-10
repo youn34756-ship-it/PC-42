@@ -1,0 +1,13 @@
+20 exact Lorentz matrices, 400 group-product tests, 100 graph-covariance tests: PASS
+L(2,1) in (t,x,y,z):
+  3/2, 1, 0, 1/2
+  1/2, 1, 0, -1/2
+  0, 0, 1, 0
+  1, 1, 0, 1
+r | wave 1 at (2,1) | wave 2 at (1,0) | wave 3 at (1,0) | Minkowski
+-1 |       48 |       48 |        2 | 0
+ 0 |       80 |       80 |        1 | 0
+ 1 |      368 |      368 |        2 | 0
+ 2 |      912 |      912 |        5 | 0
+Gram determinant at (0,1): wave 1 = 1 ; wave 3 = 0
+The exact equivalence/non-equivalence is proved algebraically; finite samples alone do not decide general isometry.
