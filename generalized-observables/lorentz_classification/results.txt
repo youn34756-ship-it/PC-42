@@ -1,0 +1,11 @@
+a = [[3, -2, 2, 0], [2, -1, 2, 0], [2, -2, 1, 0], [0, 0, 0, 1]]
+b = [[3, 2, 2, 0], [-2, -1, -2, 0], [2, 2, 1, 0], [0, 0, 0, 1]]
+Core cluster pairwise distances (cosh): ['10001/9999', '2501/2499', '25012501/24987501']
+All six four-point cluster distances distinct: True
+O1 mark set: {I,a,b}
+O2 mark set: {b^-1 a, b^-1 a^2, b^-1 ab}
+O3 mark set: {I,a,b^-1}
+O1 -> O2 exact comparison matrix: [[9, -4, 8, 0], [-4, 1, -4, 0], [-8, 4, -7, 0], [0, 0, 0, 1]]
+Lorentz identity: True determinant: 1
+O1 vs O3: no exact left translation among all three candidates: True
+Changing the developing frame and reference cluster: verified.
