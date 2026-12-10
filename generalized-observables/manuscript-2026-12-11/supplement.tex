@@ -1,0 +1,231 @@
+\ifdefined\readingedition
+  \documentclass[10pt,a4paper]{article}
+\else
+  \documentclass[12pt,a4paper]{article}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\ifdefined\readingedition
+  \usepackage[margin=17mm,top=20mm,bottom=20mm]{geometry}
+\else
+  \usepackage[margin=25mm,includefoot]{geometry}
+\fi
+\usepackage{mathtools}
+\usepackage{graphicx,booktabs,array,caption}
+\usepackage{setspace,lineno}
+\usepackage[super,sort&compress,comma]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\ifdefined\readingedition
+  \setstretch{1.04}
+  \setlength{\columnsep}{6mm}
+\else
+  \doublespacing
+\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\DeclareCaptionLabelSeparator{barsep}{\enspace|\enspace}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\captionsetup{font=small,labelfont=bf,labelsep=barsep}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\G}{\mathrm{SO}^{+}(1,3)}
+\newcommand{\GL}{\mathrm{GL}(4,\R)}
+\newcommand{\Fell}{\mathcal F}
+\newcommand{\Iso}{\simeq_{\mathrm{diff}}}
+\newcommand{\Ob}{\mathcal O}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TOT}{\mathrm{TOT}}
+\newcommand{\HALT}{\mathrm{HALT}}
+\renewcommand{\refname}{References}
+\renewcommand{\bibnumfmt}[1]{#1.}
+\hypersetup{pdftitle={Complete spacetime classification and the limits of computation},pdfauthor={Jing-Hong Han}}
+\ifdefined\readingedition
+  \hypersetup{pdfsubject={Two-column reading edition of a working manuscript; not the journal version}}
+\fi
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\linenumbers
+\renewcommand{\theequation}{S\arabic{equation}}
+\noindent{\LARGE\bfseries Supplementary Information\par}
+\vspace{4pt}
+{\large Complete spacetime classification and the limits of computation\par}
+\vspace{6pt}
+Jing-Hong Han
+
+\section*{Principal statements}
+The scope is all nonempty connected Hausdorff second-countable smooth four-manifolds without boundary, equipped with a smooth Lorentzian metric of signature $(-,+,+,+)$. Let $\mathcal S$ denote the common standard Borel presentation space below, and let $s\Iso t$ denote global metric isometry. With $G=\G$ and $\Fell(G)$ its Fell hyperspace, the first theorem is
+\begin{equation}
+ \Ob:\mathcal S\longrightarrow\Fell(G)^2\ \text{Borel},\qquad
+ s\Iso t\ \Longleftrightarrow\ \exists\Lambda\in G:\Ob(t)=\Lambda\cdot\Ob(s).
+ \label{eq:main}
+\end{equation}
+It answers the locally compact group existence question in ref.~\citealp{psc} in the generalized sense. The ordinary Borel invariant obstruction remains in force. The construction uses the descriptive classification of locally compact structures\cite{gao,hmt,malicki,kechris24}, but requires a common faithful Lorentzian presentation, including varying topology. The second theorem excludes any total exact decision algorithm on effective metric inputs, by a uniform halting reduction. Neither proof depends on the other.
+
+\section*{1. A standard Borel space of spacetimes}
+By the smooth Whitney embedding theorem every manifold in the stated scope admits a smooth embedding in $\R^9$\cite{lee}. The embedding is not isometric. At every point some projection onto four of the ambient axes has nonsingular restriction to the tangent space. The implicit function theorem then represents the embedded manifold locally as a smooth graph. Shrinking a product neighborhood about the point, choose a rational open box $R_i=B_i\times C_i$, with coordinates ordered by the chosen axes, so that its intersection with the embedded manifold is exactly a graph over the whole base box $B_i\subset\R^4$ with values in $C_i\subset\R^5$. Such boxes cover the manifold: choose a graph neighborhood first, shrink the transverse box within it, then shrink the base box so the graph lies inside the transverse box. Second countability supplies a countable subcover, with repetition if finite.
+
+A presentation consists of a sequence of these discrete box and axis choices, smooth functions $f_i:B_i\to C_i$ and smooth symmetric metric matrices $g_i:B_i\to\operatorname{Sym}(4,\R)$ of the prescribed signature. Define $x_i(z)=(z,f_i(z))$ in the specified ambient coordinate order, and let $\pi_i$ project to the chosen four axes. For all ordered pairs $(i,j)$ and $z\in B_i$ with $x_i(z)\in R_j$, impose
+\begin{align}
+ \phi_{ji}(z)&=\pi_j x_i(z), & x_j(\phi_{ji}(z))&=x_i(z),\\
+ g_i(z)&=D\phi_{ji}(z)^T g_j(\phi_{ji}(z))D\phi_{ji}(z).\label{eq:overlap}
+\end{align}
+Require the countable overlap graph to be connected, with edges when some $x_i(z)$ lies in $R_j$. Since both ordered pairs are tested, the transition maps on the overlap are smooth inverses. The union $M=\bigcup_i x_i(B_i)$ in the ambient space has $M\cap R_i=x_i(B_i)$, so the graphs give relatively open smooth charts. Their metric matrices glue to a smooth tensor. The subspace is Hausdorff and second countable, and connectedness is equivalent to the graph condition since the patches are connected and open. Conversely the embedded graph charts of any spacetime supply exactly such a presentation. The embedded manifold need not be a closed ambient set.
+
+For each fixed discrete box choice, use the smooth compact-open topology (all derivatives) on the two smooth-function spaces. These are separable Fr\'echet spaces. The countable disjoint union over discrete choices and the countable product over $i$ are standard Borel. Valid presentations form a Borel subset. Range containment in $C_i$ is equivalent to strictly positive minimum distance from its complement on each fixed compact exhaustion member of $B_i$; nondegeneracy is equivalent to strictly positive minimum of $|\det g_i|$ on those sets. The minima can be tested on countable dense sets, and signature is determined at a rational point of the connected $B_i$. For the overlap conditions, test equation~\eqref{eq:overlap} at every rational point in the open domain $\{z:x_i(z)\in R_j\}$. Joint evaluation of smooth functions and their derivatives at variable coordinates is Borel, and continuity extends the identities to the whole open domain. An edge of the overlap graph has a rational witness, and connectedness is the countable requirement of finite-chain reachability from vertex zero. These tests prove the standard Borel assertion. This is a space of presentations, not a quotient; no topology-recognition algorithm or representative-selection theorem is assumed.
+
+\section*{2. Proper frame geometry and Borel dependence}
+Write $P=\operatorname{Fr}(M)$ for the full frame bundle, whose points are linear isomorphisms $u:\R^4\to T_x M$. In local coordinates $p=(x,U)$, the canonical forms on a tangent vector $(v,W)$ are $\theta=U^{-1}v$, $\omega_g=U^{-1}(W+\mathsf C_g(v)U)$, with $(\mathsf C_g(v))^a{}_b=\Gamma^a_{\mu b}v^\mu$. They are a linear isomorphism of each tangent space to $\R^4\oplus\mathfrak{gl}(4,\R)$ and define
+\begin{equation}
+ h_g=|\theta|^2+|\omega_g|_F^2.\label{eq:h}
+\end{equation}
+The natural lift of every spacetime isometry preserves both forms. Right multiplication by $J=\operatorname{diag}(-1,1,1,1)$ preserves $h_g$, since the forms transform by $J^{-1}\theta$ and $J^{-1}\omega_g J$. The frame bundle has at most two components: lift a base path by parallel transport and then join within a fiber using $\mathrm{GL}^+(4,\R)$ or apply $J$ and join. If two components occur, $J$ exchanges them. No orientation choice is necessary.
+
+Let $d$ be the length distance of $h_g$ on each component and infinity between components. Put
+\begin{equation}
+ \rho(p)=\min\{1,\sup\{r>0:\overline B_d(p,r)\text{ is compact}\}\},\quad
+ D(p,q)=\inf_{c:p\to q}\int_c\frac{|\mathrm dc|_{h_g}}{\rho(c)}.\label{eq:proper}
+\end{equation}
+Set $D=\infty$ across different components. Local compactness gives $\rho>0$. Ball inclusion gives $|\rho(p)-\rho(q)|\leq d(p,q)$ within a component: a smaller closed ball about $q$ lies in a compact closed ball about $p$ whenever its radius plus $d(p,q)$ is less than that compact radius. The rescaled length distance has the original topology, dominates $d$, and satisfies $|\log\rho(p)-\log\rho(q)|\leq D(p,q)$. Thus on a $D$-Cauchy tail, $\rho\geq c>0$ and a sufficiently late tail lies in a compact closed $d$-ball of radius less than $c/2$ about a late term. A convergent subsequence in that ball converges also in the $D$ topology. This proves completeness; the length-space Hopf--Rinow theorem implies properness on each component\cite{burago}.
+
+Define the finite distance
+\begin{equation}
+ \widehat D(p,q)=\min\{D(p,q),1+D(p,qJ)\}.\label{eq:dhat}
+\end{equation}
+It is finite by the component observation. The triangle inequality follows from $J$-invariance of $D$ and addition of the costs of zero or one $J$ move (two moves cancel). Symmetry and positivity are immediate. On distances less than one it equals the genuine component distance $D$, and its closed $r$-ball is the union of the componentwise closed $D$-ball of radius $r$ about $p$ and, if $r\geq1$, that of radius $r-1$ about $pJ$. These are compact, so $\widehat D$ is proper and complete and has the original topology. Natural lifts preserve all these distances and commute with $J$.
+
+For Borel dependence on the presentation, represent a frame by $(i,z,U)$ in chart $i$. Transition to chart $j$ is possible precisely when $x_i(z)\in R_j$ and has coordinates $(j,\phi_{ji}(z),D\phi_{ji}(z)U)$. These are joint Borel operations. Countable dense frame points come from rational base coordinates and rational invertible matrices in all charts. Take increasing compact exhaustions $C_m$ formed by finite unions of compact chart images: inner closed base boxes, with $\|U\|_F$ and $\|U^{-1}\|_F$ bounded, in the first finitely many charts. Arrange their interiors to exhaust $P$. Membership is Borel by the chart transitions and finite coordinate tests.
+
+For arbitrary represented endpoints, consider finite sequences of the dense frame vertices, adjoining the two endpoints and choosing a chart for each successive pair. Join each pair by a straight coordinate segment when valid in that chart. Validity is Borel (in particular, the minimum absolute determinant of the matrix along the segment must be positive). Lengths of valid segments are limits of Riemann sums; invalid paths have infinite length. The infimum over these countably many paths is $d$. Indeed any piecewise smooth path can be subdivided into pieces in relatively compact coordinate neighborhoods, approximated by sufficiently fine polygonal pieces, and their shared vertices perturbed to dense frame points in the required open overlaps. The metric is uniformly continuous on the compact neighborhoods, giving convergence of lengths. Across components there are no valid paths. This proves joint Borel dependence of extended $d$.
+
+The compact-radius function has the equivalent formula
+\begin{equation}
+ \rho(p)=\min\{1,\sup_m\inf_{z\notin C_m}d(p,z)\}.\label{eq:exit}
+\end{equation}
+The infimum uses dense frame vertices in the open complement. A compact closed ball lies in some exhaustion interior; conversely a closed ball of radius less than the exit distance lies in the compact exhaustion set. These facts prove the formula. Thus $\rho$ is Borel. The same path-infimum argument for the continuous positive density $1/\rho$ proves that $D$ is Borel, and equation~\eqref{eq:dhat} does so for $\widehat D$. For fixed presentation these distances are continuous in their endpoints (using the extended-value topology for $d,D$), and $\rho$ is locally Lipschitz in frame coordinates.
+
+\section*{3. Complete rooted records}
+The twenty global fields dual to the components of $(\theta,\omega_g)$ are locally
+\begin{equation}
+ H_i(x,U)=(Ue_i,-\mathsf C_g(Ue_i)U),\qquad V_{ab}(x,U)=(0,UE_{ab}),\label{eq:fields}
+\end{equation}
+where $E_{ab}$ is an elementary matrix. They span each tangent space and have unit $h_g$ norm. Rescale by $\rho$. The resulting locally Lipschitz fields have unit $D$ speed, hence are complete: any finite-time solution stays in a compact $D$-ball, so the local ODE continuation theorem extends it. Let their flows be $\Phi_j^t$. They are natural under isometry lifts.
+
+For fixed rational $t$, the flows are jointly Borel in the presentation and represented frame. In each frame chart take countably many rational inner open coordinate boxes with compact closure and larger compactly contained neighborhoods, and fixed smooth cutoffs equal to one on each inner box. Extend the cutoff field by zero to $\R^{20}$. For each fixed presentation this field is globally Lipschitz and compactly supported; its flow is Borel in the data by convergent Euler approximations. Enumerate finite sequences of such boxes and rational partitions of the interval from zero to $t$. On each subinterval use the corresponding cutoff flow, test that its whole trajectory stays in the inner open box, and switch charts at the endpoints. This test is Borel because the minimum distance to the complement, taken over rational times including endpoints by continuity, must be positive. The true trajectory is compact, so a successful finite subdivision exists. Any successful sequence gives the true trajectory by uniqueness; select the first. Negative $t$ is handled by reversing time. Thus the global flows have the required Borel property without a global chart. For each fixed presentation they are continuous jointly in time and initial frame.
+
+Let $W$ be the fixed countable enumeration of all finite words in rational-time flows and $J$, including the identity, and $p_w=w(p)$. The unscaled smooth fields span the tangent space, so local real-time compositions reach an open neighborhood by the inverse function theorem. Their accessibility orbits partition each connected component into open sets, and hence each component is one orbit. Each finite segment of an unscaled flow has a finite time reparametrization for the rescaled field because $\rho$ is positive on its compact image. Rational times approximate real times by continuity. The $J$ move reaches the other component if necessary, proving density of the word endpoints in $P$.
+
+Put $Z=[0,1]^{\N}$ with a fixed summably weighted product metric $d_Z$. The rooted record $T_s(p)$ lists all entries
+\begin{equation}
+ \big(\ell(\widehat D(p_w,p_v)),\ \ell(d(p_w,p_v)),\ b(g_{x_w}(u_w e_i,u_w e_j))\big)_{w,v,i,j},\label{eq:root}
+\end{equation}
+where $\ell(r)=r/(1+r)$, $\ell(\infty)=1$, and $b(r)=1/2+\arctan(r)/\pi$. It is jointly Borel and continuous in $p$ for fixed $s$, using the same enumeration for every topology.
+
+\textbf{Rooted equivalence.} If two rooted spacetimes are isometric by a map carrying the roots to each other, naturality gives equal records. Conversely, equality of records defines a well-defined isometry $p_w\mapsto q_w$ of the dense word orbits for $\widehat D$; completeness gives a unique onto $\widehat D$-isometry $\Psi$ of the frame bundles. Equality of extended $d$ and continuity imply that it maps components onto components and preserves the original $h_g$ length distances. By Myers--Steenrod it is smooth and an $h_g$-isometry on each component\cite{leeriem}. Word composition gives commutation with the rational-time flows and $J$ on the dense sets and hence everywhere; continuity in time gives all real-time flow identities. Preservation of $d$ and compactness implies preservation of $\rho$. Differentiating the rescaled flow identities at zero and dividing by $\rho$ gives $\Psi_*H_i=H_i'$ and $\Psi_*V_{ab}=V'_{ab}$. The unscaled vertical flows $U\mapsto U\exp(tE_{ab})$ generate the identity component of $\GL$ by the inverse function theorem and connectedness. With $J$ they generate all of $\GL$. Thus $\Psi$ is equivariant under the right frame action and descends to a smooth diffeomorphism $\phi$ of the bases, with smooth inverse by the same argument for $\Psi^{-1}$. The horizontal identities give $d\phi_x(ue_i)=\Psi(u)e_i$. The Gram entries agree by density and continuity, so $\phi^*g'=g$. The identity word ensures the roots match. This proof is valid for differing base topologies. Finally the record at $v(p)$ is obtained by reindexing every word $w$ as $wv$ (composition $w$ after $v$). This gives all rooted records of the word endpoints from a single record.
+
+\section*{4. Elimination of the frame choice}
+The compact-patch argument is adapted to our rooted frame records from the approach to local types in ref.\ \citealp{hmt}; see also ref.~\citealp{malicki} for the broader setting of locally compact metric structures. For a fixed presentation $s$, write $f(p)=T_s(p)$. Let $(U_j)$ be a fixed countable basis of rational open cylinders in $Z$. In each $f^{-1}(U_j)$ connect two points by an edge when their $\widehat D$ distance is less than one. The finite-chain components are open, and there are at most countably many since each meets the dense word orbit. For a component $C$ put $K_C=\overline{f(C)}$ in $Z$. Retain $K_C$ only if it lies in the image of some bounded closed $\widehat D$-ball. This defines a countable family $\mathcal A_s$ of nonempty compact patches. The definition is intrinsic and every retained patch contains only realized signatures. The rooted equivalence proves that $\mathcal A_s$ and $\mathcal A_t$ are disjoint for nonisometric metrics and equal for isometric metrics.
+
+To see that $\mathcal A_s$ is nonempty, fix $p$ and set $q(z)=\min\{\widehat D(p,w):f(w)=f(z)\}$. The fiber is nonempty closed, so properness guarantees the minimum. The rooted equivalence identifies the fiber with the orbit of $z$ under natural lifts of spacetime isometries. Moving $z$ to a minimizing frame carries any $z'$ to a frame within $\widehat D(z,z')$ of that minimizing frame. Interchanging $z,z'$ gives the 1-Lipschitz property of $q$. The compact set $f(\{z:\widehat D(p,z)\leq2,\ q(z)\geq1\})$ omits $f(p)$. Choose $U_j$ containing $f(p)$ and disjoint from it. Induction along any chain from $p$ with steps less than one in $f^{-1}(U_j)$ gives $q<1$: move the preceding frame within one of $p$, bringing the next within two of $p$ without changing its signature. If $q\geq1$ at that next frame, its signature belongs to the excluded set, a contradiction. Hence $f(C)$ lies in $f(\overline B_{\widehat D}(p,1))$, a compact set. Its closure is retained.
+
+For an explicit Borel enumeration use word vertices rooted at the identity frame at the rational midpoint of the first base chart, joining vertices in the chosen cylinder when their distance is less than one. Strict open conditions allow approximation of every finite real chain by word vertices. Reachability is a countable union of finite path tests, and reachable word points are dense in the chain component. The patch is the closure of their signatures, whose hit test on an open cylinder is a countable existential test. Retention is equivalent to
+\begin{equation}
+ \exists m\geq1\ \forall w\text{ reachable}:\quad
+ \inf_{v:\widehat D(p,p_v)<m}d_Z(f(p_w),f(p_v))=0.
+ \label{eq:retain}
+\end{equation}
+The image of the closure of the open $m$-ball is compact and equals the closure of the signatures of its word vertices. Every bounded ball lies in some larger such open ball. Thus equation~\eqref{eq:retain} is precisely the retention test and is Borel. Choose the first retained cylinder--vertex pair in a fixed enumeration; this yields $K_s$. Enumerate all patches using the chosen patch in invalid slots.
+
+Let $Y$ be the nonempty compact hyperspace of $Z$. From a patch $K\in Y$ choose a signature by nested closed rational cylinder boxes of diameter tending to zero, always selecting the first box meeting the current compact intersection with $K$. Compactness gives a unique signature and the selection is Borel by closed-hit tests. For valid patches in $\mathcal A_s$, this signature is realized at a frame. The word reindexing identity then gives all pair distances of word points and their signatures; running the preceding enumeration on this data gives exactly $\mathcal A_s$ from any of its patches. Denote the resulting Borel functions by $e_i(K)$. On invalid inputs the same numerical graph and closure tests are meaningful without any geometric recognition; use $K$ if no slot is retained. All comparisons of distances can be made in the normalized distance coordinates. These defaults give total Borel maps on $Y$, while never affecting valid inputs.
+
+\section*{5. Lorentz-orbit encoding}
+Fix a countable basis $(V_l)$ of $Y$. For each triple $(i,j,l)$ define an involution $s_{ijl}$ as follows. If $K\in V_l$, $L=e_i(K)\notin V_l$ and $e_j(L)=K$, send $K$ to $L$. If $K\notin V_l$, $L=e_j(K)\in V_l$ and $e_i(L)=K$, send $K$ to $L$. Otherwise fix $K$. The two moving cases are exact inverses, giving Borel involutions on all of $Y$. They preserve every valid family $\mathcal A_s$. Any two distinct members have reciprocal enumeration indices and can be separated by a basis set, so a single such involution exchanges them. Their orbit is exactly $\mathcal A_s$.
+
+For the group realization, use Sanov's free subgroup construction\cite{sanov}. Let $a,b$ be the images of
+\begin{equation}
+ A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&0\\2&1\end{pmatrix}
+ \label{eq:ab}
+\end{equation}
+in $G$ via the action of $\mathrm{PSL}(2,\R)$ on symmetric matrices $S=\left(\begin{smallmatrix}t+x&y\\y&t-x\end{smallmatrix}\right)$ by $S\mapsto ASA^T$ or $BSB^T$, leaving the last spatial coordinate fixed. The determinant $t^2-x^2-y^2$ is preserved and the representation is the proper orthochronous Lorentz group of this three-dimensional subspace. The two generators freely generate a discrete group $\Delta$: on the real projective line, the action of $A^k$ sends the interval $|x|<1$ into $|x|>1$ for $k\ne0$, and $B^k$ sends $|x|>1$ (including infinity) into $|x|<1$. The ping-pong lemma gives freeness; integrality and the topological isomorphism with $\mathrm{SO}^+(1,2)$ give discreteness and closedness. The subgroup $\Gamma$ generated by $a^jba^{-j}$, $j\geq0$, is free on those generators by reduced normal forms, and is closed discrete. Associate its generators bijectively with the involution triples. The induced action on $Y$ has orbits $\mathcal A_s$ on valid patches. The exponent sum of $a$ in $\Delta$ vanishes on $\Gamma$, so the cosets $\Gamma a^n$ are pairwise disjoint.
+
+Define the closed-set code by
+\begin{equation}
+ B_s=\{\gamma a^n:\gamma\in\Gamma,\ n\geq0,\ \gamma^{-1}\cdot K_s\in V_n\},\qquad
+ \Ob(s)=(\Gamma,B_s).\label{eq:observable}
+\end{equation}
+Equation~\eqref{eq:observable} now gives a closed subset of the closed discrete group $\Delta$. Every indexed membership test is Borel. Open-hit tests in $G$ are countable unions of membership tests; compact-avoidance tests use only finitely many points of $\Delta$. Hence $\Ob$ is Borel for the Fell topology. If $s\Iso t$, the chosen patches lie in one orbit, say $K_t=\Lambda\cdot K_s$ with $\Lambda\in\Gamma$, and equation~\eqref{eq:observable} gives $B_t=\Lambda B_s$. Conversely, an equality of translated observables forces $\Lambda\Gamma=\Gamma$, hence $\Lambda\in\Gamma$. Comparing membership at $a^n$ in every layer yields $K_t\in V_n$ exactly when $\Lambda\cdot K_s\in V_n$ for all $n$. As the basis separates points, $K_t=\Lambda\cdot K_s$. The families share a realized signature, so the rooted equivalence gives $s\Iso t$. This proves equation~\eqref{eq:main}. The same construction works in the Poincar\'e group, with the subgroup embedded at zero translation.
+
+If time orientation is supplied as part of the data, append to the rooted record the signed square root of $-g(ue_1,ue_1)$ for timelike first frame vectors (positive for future, negative for past), and zero otherwise, normalized into $[0,1]$. This mark is continuous across the null cone. Compatible smooth future timelike vector fields on the charts encode the time orientation Borel measurably. Equality of marked records implies preservation of the future cone. A prescribed spacetime orientation can likewise be recorded by the sign of the full frame relative to it, which is locally constant. The argument is otherwise unchanged. These are optional refinements, not hypotheses of the principal theorem.
+
+\section*{6. Undecidability of the equivalence relation}
+We specify the input model before giving the reduction. An effective metric description on $\R^4$ supplies compact-uniform approximations to the coefficients and their derivatives through order two and effective moduli on rational compact boxes\cite{weihrauch,downey}. The signature and nondegeneracy are promised. For the witness family below the coefficients are polynomial in coordinates, with uniformly computable real coefficients and effective bounds, so every input meets the promises. The obstruction also applies to any input language admitting a uniform effective encoding of these names. This includes names providing all derivatives. We make no claim about every restricted finite symbolic language.
+
+For a machine with index $e$, define
+\begin{equation}
+ \alpha_e=\begin{cases}2^{-N-1},&\text{first halts on blank input at step }N,\\0,&\text{never halts on blank input}.\end{cases}
+ \label{eq:alpha}
+\end{equation}
+This real is uniformly computable without a halting oracle: run the machine for $k$ steps; if it halts, return the known value, and otherwise return zero. The undetected positive value, if any, is smaller than $2^{-k}$. On coordinates $(u,v,x,y)$ set
+\begin{equation}
+ g_{\alpha}=2\,du\,dv+dx^2+dy^2+\alpha(x^2-y^2)du^2,\qquad \alpha\geq0.\label{eq:wave}
+\end{equation}
+The $u,v$ block has determinant $-1$, so the metric is nondegenerate of Lorentzian signature for every $\alpha$. The constant-profile family belongs to the classical Lorentzian symmetric plane waves\cite{cahen,candela,holland}. We use it solely as a witness for the universal decision problem. Its known geometric classification is not claimed as new.
+
+With $H=\alpha(x^2-y^2)$ the inverse metric in the $u,v$ block is $\left(\begin{smallmatrix}0&1\\1&-H\end{smallmatrix}\right)$. The only nonzero Christoffel symbols, apart from lower-index symmetry, are
+\[
+ \Gamma^x_{uu}=-\alpha x,\quad \Gamma^y_{uu}=\alpha y,\quad
+ \Gamma^v_{ux}=\alpha x,\quad \Gamma^v_{uy}=-\alpha y.
+\]
+For the convention $R^a{}_{bcd}=\partial_c\Gamma^a_{db}-\partial_d\Gamma^a_{cb}+\Gamma^a_{ce}\Gamma^e_{db}-\Gamma^a_{de}\Gamma^e_{cb}$, the independent transverse curvature components are $R_{uxux}=-\alpha$ and $R_{uyuy}=\alpha$, with the rest determined by curvature symmetries or zero. Their trace vanishes, so $R_{ab}=0$. The metric is analytic. Every affinely parametrized geodesic satisfies
+\[
+ \ddot u=0,\quad\ddot x=\alpha\dot u^2x,\quad
+ \ddot y=-\alpha\dot u^2y,\quad
+ \ddot v=-2\alpha\dot u(x\dot x-y\dot y).
+\]
+The first equation makes $\dot u$ constant. The next two are linear constant-coefficient equations, with global solutions. The last has continuous forcing on every finite affine interval and can be integrated twice. All geodesics extend in both directions for all affine time. Thus every metric in the family is analytic, vacuum and geodesically complete. At $\alpha=0$ the metric is Minkowski in null coordinates; when $\alpha>0$ its curvature tensor is nonzero. For $\alpha,\beta>0$, the global diffeomorphism $(u,v,x,y)\mapsto(cu,v/c,x,y)$, $c=\sqrt{\alpha/\beta}$, pulls $g_\beta$ back to $g_\alpha$. These are precisely two global isometry classes.
+
+Let $s_e=(\R^4,g_{\alpha_e})$ and let $s_{\rm ref}=(\R^4,g_0)$ be the fixed reference. By equation~\eqref{eq:alpha}, the coefficients and derivatives of $g_{\alpha_e}$ can be uniformly approximated to any requested accuracy on compact boxes by finite simulation. In particular, the map from a machine index to a program for its metric name is computable. By the curvature calculation,
+\begin{equation}
+ e\in\HALT\quad\Longleftrightarrow\quad s_e\not\Iso s_{\rm ref}.
+ \label{eq:halt}
+\end{equation}
+Any ordinary algorithm deciding global isometry on all these valid names would decide $\HALT$ by negating its answer on $(s_e,s_{\rm ref})$. Turing's undecidability theorem prohibits this\cite{turing,soare}. Conversely, a halting oracle queried on two indices tells which of the two classes each metric occupies and therefore decides their equality. The machine-indexed witness family has exactly the Turing degree $\mathbf 0'$; the universal problem is at least as hard. No assertion of an exact universal degree follows from this reduction. The argument does not invoke any part of the positive construction: changing the classifier, its target group or its mathematical implementation cannot change equation~\eqref{eq:halt}. A total terminating decision on the same effective inputs would remain impossible.
+
+The two statements are analytic arguments; neither finite numerical tests nor the assumption of an oracle is used as a substitute for their proofs. In particular the negative theorem does not establish undecidability of Einstein evolution from finitely specified initial data. It concerns exact global isometry of supplied effective metrics.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\small
+\bibitem{psc} Panagiotopoulos, A., Sparling, G. \& Christodoulou, M. Incompleteness theorems for observables in general relativity. \emph{Phys. Rev. Lett.} \textbf{131}, 171402 (2023).
+\bibitem{gao} Gao, S. \& Kechris, A. S. \emph{On the Classification of Polish Metric Spaces Up to Isometry}. Mem. Am. Math. Soc. \textbf{161}, no. 766 (2003).
+\bibitem{hmt} Hallb\"ack, A., Malicki, M. \& Tsankov, T. Continuous logic and Borel equivalence relations. \emph{J. Symbolic Logic} \textbf{88}, 1725--1752 (2023).
+\bibitem{malicki} Malicki, M. Isomorphism of locally compact Polish metric structures. \emph{J. Symbolic Logic} \textbf{89}, 646--664 (2024).
+\bibitem{kechris24} Kechris, A. S. \emph{The Theory of Countable Borel Equivalence Relations} (Cambridge Univ. Press, 2024).
+\bibitem{lee} Lee, J. M. \emph{Introduction to Smooth Manifolds}, 2nd edn (Springer, 2013).
+\bibitem{burago} Burago, D., Burago, Y. \& Ivanov, S. \emph{A Course in Metric Geometry} (American Mathematical Society, 2001).
+\bibitem{leeriem} Lee, J. M. \emph{Introduction to Riemannian Manifolds}, 2nd edn (Springer, 2018).
+\bibitem{sanov} Sanov, I. N. A property of a representation of a free group. \emph{Dokl. Akad. Nauk SSSR} \textbf{57}, 657--659 (1947).
+\bibitem{weihrauch} Weihrauch, K. \emph{Computable Analysis: An Introduction} (Springer, 2000).
+\bibitem{downey} Downey, R. G. \& Melnikov, A. G. Computably compact metric spaces. \emph{Bull. Symbolic Logic} \textbf{29}, 170--263 (2023).
+\bibitem{cahen} Cahen, M. \& Wallach, N. Lorentzian symmetric spaces. \emph{Bull. Am. Math. Soc.} \textbf{76}, 585--591 (1970).
+\bibitem{candela} Candela, A. M., Flores, J. L. \& S\'anchez, M. On general plane fronted waves. Geodesics. \emph{Gen. Relativ. Gravit.} \textbf{35}, 631--649 (2003).
+\bibitem{holland} Holland, J. \& Sparling, G. Sachs equations and plane waves II: isometries and conformal isometries. Preprint at \url{https://arxiv.org/abs/2405.12748} (2024).
+\bibitem{turing} Turing, A. M. On computable numbers, with an application to the Entscheidungsproblem. \emph{Proc. Lond. Math. Soc.} \textbf{42}, 230--265 (1937).
+\bibitem{soare} Soare, R. I. \emph{Turing Computability: Theory and Applications} (Springer, 2016).
+\end{thebibliography}
+
+\end{document}
