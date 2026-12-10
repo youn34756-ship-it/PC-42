@@ -1,0 +1,186 @@
+\documentclass[12pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=25mm,includefoot]{geometry}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setCJKmainfont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2}]{NotoSerifCJK-Regular.ttc}
+\setCJKmonofont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2]{NotoSansCJK-Regular.ttc}
+\setCJKsansfont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,BoldFeatures={FontIndex=2}]{NotoSansCJK-Regular.ttc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,caption}
+\usepackage{setspace}
+\usepackage[super,sort&compress,comma]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setstretch{1.20}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\ctexset{section={format=\large\bfseries,beforeskip=12pt,afterskip=6pt},subsection={format=\normalsize\bfseries,beforeskip=10pt,afterskip=4pt}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\DeclareCaptionLabelSeparator{barsep}{\enspace|\enspace}
+\captionsetup{font=small,labelfont=bf,labelsep=barsep}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\G}{\mathrm{SO}^{+}(1,3)}
+\newcommand{\GL}{\mathrm{GL}(4,\R)}
+\newcommand{\Fell}{\mathcal F}
+\newcommand{\Iso}{\simeq_{\mathrm{diff}}}
+\newcommand{\Ob}{\mathcal O}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TOT}{\mathrm{TOT}}
+\newcommand{\HALT}{\mathrm{HALT}}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\bibnumfmt}[1]{#1.}
+\hypersetup{pdftitle={时空的完备分类与计算的极限},pdfauthor={Jing-Hong Han}}
+\begin{document}
+\pagestyle{plain}
+\noindent{\LARGE\bfseries 时空的完备分类与计算的极限\par}
+\vspace{6pt}
+\noindent{\large Jing-Hong Han$^{*}$\par}
+\noindent{\small $^{*}$作者单位与通讯信息待确认。\par}
+\vspace{6pt}
+\noindent\textbf{广义相对论允许以不同方式描述同一个几何。自二十世纪五十年代以来，寻找能够区分物理上不等价时空的观测量，一直是引力理论的核心问题\cite{bergmann56,bergmann,komar}。近期的不完备性定理表明，对于足够丰富的时空族，不可能通过 Borel 可定义取值的直接相等实现完备分类\cite{psc}。本文证明，无须选择不变代表元，仍然可以实现完备的几何分类。对于所有连通的四维光滑洛伦兹时空，不限制底流形拓扑，我们构造了一个统一的 Borel 映射，将时空映射为洛伦兹群的两个闭子集。当且仅当这两个时空全局等距时，其对应的闭集对能够通过同一群平移相互转换。然而，这一等价关系本身是不可判定的：即使只考虑解析、测地完备的真空解，也不存在能够对有效度规描述普遍判定等距性的普通图灵算法。由于这种判定算法将解决停机问题，因此这一障碍独立于所选择的分类方法。由此，普通完备 Borel 不变量不存在，并不妨碍建立完备的几何分类；但普遍的精确计算判定仍然不可能。这些结果揭示了完备描述的存在性与识别其所描述几何的能力之间的区别。}
+
+引力场并不由度规张量中出现的数值所确定。这些数值依赖于描述它所采用的坐标。一个改变度规所有分量的变换，可以完全不改变几何；反过来，局部一致的两个几何也可能在全局上不同。因此，如何不依赖描述方式来识别时空，正是广义相对论观测量问题的核心。这一问题涉及完整几何，包括时空拓扑，而不仅仅是对已知解的分类。
+
+由 Bergmann 开创、Komar 进一步发展的研究纲领，试图寻找在时空描述的自由度下仍然具有物理意义的量\cite{bergmann56,bergmann,komar}。关系观测量通过动力学变量之间的关联表达物理预言\cite{rovelli,dittrich}。其他研究建立了局部引力观测量的限制，并构造了能够在适当度规类别上区分轨道的推广观测量\cite{torre,khavkine,chaos}。这些研究揭示，观测量是否存在，强烈依赖于我们对它们提出的要求。2023 年，Panagiotopoulos、Sparling 和 Christodoulou\cite{psc} 证明，对于足够丰富的时空集合，即使只考虑真空解，也不存在一个取值于标准 Borel 空间的 Borel 映射，使其取值恰好在时空等距时相等。这限制了一种具有正则性的描述形式，而并未改变物理等价关系。
+
+这一困难背后包含两个逻辑上不同的问题。完备描述是否必须赋予一个唯一的不变取值，还是可以将对象描述到一个预先规定的变换为止？而如果完备描述存在，是否必然存在有限算法来判定两个描述是否代表同一个对象？物理学并不普遍要求前者，后者则对识别几何所能采用的方法提出了更强的要求。本文利用固定的有限维群，对存在性问题给出肯定答案；同时对算法问题给出一个适用于\emph{任何}精确分类方法的否定答案。后者不是我们的构造所特有的障碍。
+
+\section*{无需典范取值的完备分类}
+令时空 $s=(M,g)$ 由非空、连通、Hausdorff、第二可数、无边界的四维光滑流形，以及符号为 $(-,+,+,+)$ 的光滑度规组成。如果存在从第一个流形到第二个流形的光滑微分同胚，将第二个度规拉回为第一个，则记为 $s\Iso t$。我们允许所有这样的流形，不要求满足爱因斯坦方程、可定向性、共同拓扑、测地完备性或任何对称性。我们研究度规几何；单独指定的物质场和边界条件不属于这里的等价关系。如果输入包含时向或时空定向，则可通过加入标记进行处理（见补充材料）。
+
+令 $\mathcal S$ 为由这些时空的可数坐标图表示构成的标准 Borel 空间，其构造见方法部分。每个时空都有一个表示；同一几何可以有不同表示。普通完备 Borel 不变量要求取值恰好在 $s\Iso t$ 时相等。不完备性定理排除了这种方法在丰富时空族上的普遍应用，但留下了另一种描述方式，即文献\citealp{psc}的式（9）和问题 6 中明确提出的、通过群作用比较取值的 Borel 映射。这一放宽不需要改变任何物理等价关系。
+
+令 $G=\G$ 为保时向固有洛伦兹群，$\Fell(G)$ 为其闭子集（包括空集）构成的空间，赋予 Fell 拓扑\cite{fell,kechris}。这是一个紧致可度量空间，$G$ 通过左平移连续作用于其上。我们证明存在统一的 Borel 映射 $\Ob:\mathcal S\to\Fell(G)^2$，满足
+\begin{equation}
+ s\Iso t\quad\Longleftrightarrow\quad
+ \exists\Lambda\in G:\ \Ob(t)=\Lambda\cdot\Ob(s).
+ \label{eq:main}
+\end{equation}
+右侧的群作用同时平移两个闭集。同一映射和同一群适用于所有允许的时空拓扑，包括底流形并不微分同胚的非等距时空。从这个意义上说，完整的全局几何信息得到了保留。独立于表示方式的是轨道，而不是用于表示轨道的某一对闭集。
+
+以这种方式使用洛伦兹群，与假设弯曲时空具有全局洛伦兹对称性，是截然不同的。这里群作用于描述几何的数据，而非作用于每个时空的物理点。完整引力场也没有被压缩为六个实数参数：所赋予的闭集可以编码无限多的信息。式（\ref{eq:main}）将时空度规的等价检验转化为一个固定群的轨道关系，却不把这一关系变成 Borel 取值的普通相等。关于这种群作用的商空间不必是能够容纳 Borel 完备数值标签的标准 Borel 空间。因此，我们的构造与此前的不可能性定理相容。
+
+\section*{全局几何如何进入描述}
+通过 Cartan--Karlhede 方法和曲率不变量，人们已经对度规的局部等价问题进行了深入研究\cite{karlhede,coley,pravda}。全局分类还必须保留局部几何数据如何拼接的信息。我们通过考虑全切标架及其运动的几何来获取这些信息。典范焊接形式 $\theta$ 记录运动标架中的位移，Levi-Civita 联络形式 $\omega_g$ 记录标架相对于平行移动的变化。二者在全标架丛上定义正定辅助度量 $h_g=|\theta|^2+|\omega_g|^2$。即使两个时空的底流形不同，这一度量在时空等距映射下仍具有自然性。
+
+辅助度量未必完备。我们以内禀方式重标度其线元，使闭有界球成为紧集，同时保持原流形及其拓扑。一个固定反射使标架丛可能存在的两个连通分支联系起来，无须选择全局定向。从任意初始标架出发，将流时间为有理数的水平与垂直运动和反射进行有限次组合，便能到达一个稠密的标架集合。这些运动终点的两两距离及原度规在这些标架中的分量，构成以标架 $p$ 为根的时空无限记录 $T_s(p)$。关键性质是：根化记录相等意味着全局等距，而不只是局部一致。距离记录相等给出整个标架丛之间的映射；与记录中的标架运动相容，迫使该映射是一个微分同胚的自然提升；度规分量则迫使这一微分同胚保持洛伦兹度规。
+
+根只是描述的辅助工具。如果现在试图为每个时空选择唯一的典范记录，我们就会再次遇到不完备性障碍。相反，我们借助适当的辅助距离，将实际实现的记录组织成一个非空的可数紧集族。这个族是内禀的：等距时空对应相同的族，非等距时空对应的族互不相交。从其中任何一个成员出发，利用原始记录的重新选根，可以通过 Borel 方式枚举整个族。这一步借鉴了度量空间和局部紧结构的描述集合论分类\cite{gao,hmt,malicki,kechris24}；相关工作也研究了流形与离散子群的分类复杂度\cite{bs}。这里的标架几何使这些思想适用于具有不同底流形的洛伦兹几何。
+
+剩下的任务，是利用一个事先固定的群表达选择族中成员的自由度。洛伦兹群包含一个由两个生成元生成的闭离散自由子群\cite{sanov}。其中一个固定的可数秩自由子群 $\Gamma$ 通过可逆交换作用于紧集。我们利用可数开集基中的测试来区分所选紧集及其全部变换结果，并将这些测试存储在 $\Gamma$ 的不同陪集中，形成洛伦兹变换的闭集 $B_s$。所赋予的描述为 $\Ob(s)=(\Gamma,B_s)$。改变所选紧集，只会通过 $\Gamma$ 中的元素平移 $B_s$；反过来，同时匹配两个闭集的平移必定属于 $\Gamma$，并使所选紧集相互对应。这证明了式（\ref{eq:main}）的两个方向。第一个闭集起到固定标记的作用，防止无关群元素将不同几何错误地识别为同一个。包括统一坐标图编码和 Borel 正则性在内的完整构造见补充材料。
+
+尽管这一表示包含无限信息，它并非只是形式化地宣布等距类存在，而是一个明确的 Borel 归约，将分类转化为某个具体局部紧群的连续作用。两闭集编码不需要预先识别输入流形的拓扑、寻找特殊坐标系或者判断它属于哪一类爱因斯坦方程解。反过来，该群表示也不唯一，并不声称具有最优性。定理中与物理有关的内容是全局度规几何的完备分类，而不是一种新的局部洛伦兹对称性。
+
+\section*{独立于分类方法的计算极限}
+完备表示的存在是否意味着计算机总能识别等价关系？以有效描述给出的度规不必是一组有限的有理系数。程序可以在紧致坐标区域上按照任意要求的精度给出度规分量，并提供有效的导数信息。我们询问的是这种有效输入上的全判定算法：对于每一对有效输入，包括确切等距的情形，都必须有限时间终止并返回正确答案。限制在可计算描述上十分重要；下文的障碍不依赖不可计算的输入数据\cite{weihrauch,downey,melnikovnies}。
+
+在物理与几何的多个领域中已经发现不可判定性或相关不可计算性，包括波动演化、量子多体能隙和黎曼度规空间\cite{pour,cubitt,nabutovsky}。相对论超任务则探讨能否利用时空完成非图灵计算\cite{etesi}。这里的问题不同：对于一个有效给出几何的时空，普通机器能够\emph{判定关于它的什么问题}？
+
+决定性的论证来自对停机问题的归约\cite{turing,soare}。我们构造一个有效映射 $e\mapsto s_e$，将普通图灵机编号映射为 $\R^4$ 上解析、Ricci 平坦、测地完备的度规，并取固定参考时空 $s_{\mathrm{ref}}$。它满足
+\begin{equation}
+ e\in\HALT\quad\Longleftrightarrow\quad s_e\not\Iso s_{\mathrm{ref}}.
+ \label{eq:halt}
+\end{equation}
+其中 $\HALT$ 是在空白输入上停机的机器集合。度规能够由机器的有限描述统一生成，无须知道机器最终是否停机。它的系数可以通过有限模拟计算到任意精度。几何区别是精确且与坐标无关的。显式真空构造及其完备性证明见方法部分和补充材料第 6 节；其经典平面波几何已有深入研究\cite{cahen,candela,holland}。
+
+假设存在一个普遍正确并能终止的时空等距判定程序 $A$。构造 $(s_e,s_{\mathrm{ref}})$ 并运行 $A$，就能回答任意机器是否停机。这与图灵定理矛盾。对于所构造的见证族，反向归约同样成立：利用停机预言机即可区分它的两个等距类。因此，这一受限族的比较与停机问题具有完全相同的图灵度。对于全部有效输入上的问题，该归约给出下界，而非精确图灵度。它的逻辑作用是排除普遍的判定程序。
+
+这一论证完全没有使用 $\Ob$、洛伦兹群、标架记录或者任何特定分类工具。即使找到一种截然不同的表示，或将群换成更大乃至无限维的群，不可能性仍然成立。任何先将有效描述转化为数据、再始终能有限时间返回正确等价结论的程序，都会成为被禁止的算法 $A$。造成障碍的是所判定的关系本身，而不是我们对它的表示。不过，这并不排除具有不可判定相等关系或轨道关系的可计算表示；也不排除部分程序、近似比较或限于更狭窄输入语言的判定程序。
+
+\section*{讨论}
+两个定理揭示了观测量问题中不同的边界。第一个取消了选择单个不变代表元的要求，通过固定群的作用恢复了完备的几何分类。第二个表明，在有效实数输入模型下，原有等价关系独立于表示方式，超越了普遍普通图灵判定的能力。这两项结论并不矛盾。Borel 可定义性允许可数的精确操作，而算法未必能够为这些操作提供有限终止的判定。
+
+这些结果也明确了问题的物理范围。不可判定性定理并不表示爱因斯坦演化执行了通用计算机，也不表示时间演化普遍不可预测或者任何实际测量的比较都不可判定。在归约中，信息被置于有效度规描述中；决定其精确几何等价关系需要区分一个严格的零值。反过来，正面结果也没有构造操作意义下的测量或量子观测量。引力的关系描述和量子描述还涉及其他问题，包括微分同胚不变观测量的代数与引力 dressing\cite{donnelly,brunetti}。本文的闭集标签具有明确的数学作用：区分全局度规等距类。它们不是量子算符。
+
+对完备引力观测量的长期探索，源于不依赖描述方式识别物理几何的需求。本文确定的两条边界分别回答了这一目标的两个互补方面：无须选择典范描述，即可保留完整几何；但不能将这种完备性转化为普遍的精确计算判定。更优美的分类方法可以改变时空的表示，却不能改变相同输入与判定要求下等价关系的不可判定性。
+
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\small
+\bibitem{bergmann56} Bergmann, P. G. Introduction of ``true observables'' into the quantum field equations. \emph{Nuovo Cimento} \textbf{3}, 1177--1185 (1956).
+\bibitem{bergmann} Bergmann, P. G. Observables in general relativity. \emph{Rev. Mod. Phys.} \textbf{33}, 510--514 (1961).
+\bibitem{komar} Komar, A. Construction of a complete set of independent observables in the general theory of relativity. \emph{Phys. Rev.} \textbf{111}, 1182--1186 (1958).
+\bibitem{psc} Panagiotopoulos, A., Sparling, G. \& Christodoulou, M. Incompleteness theorems for observables in general relativity. \emph{Phys. Rev. Lett.} \textbf{131}, 171402 (2023).
+\bibitem{rovelli} Rovelli, C. Partial observables. \emph{Phys. Rev. D} \textbf{65}, 124013 (2002).
+\bibitem{dittrich} Dittrich, B. Partial and complete observables for canonical general relativity. \emph{Class. Quantum Grav.} \textbf{23}, 6155--6184 (2006).
+\bibitem{torre} Torre, C. G. Gravitational observables and local symmetries. \emph{Phys. Rev. D} \textbf{48}, R2373--R2376 (1993).
+\bibitem{khavkine} Khavkine, I. Local and gauge invariant observables in gravity. \emph{Class. Quantum Grav.} \textbf{32}, 185019 (2015).
+\bibitem{chaos} Dittrich, B., H\"ohn, P. A., Koslowski, T. A. \& Nelson, M. I. Can chaos be observed in quantum gravity? \emph{Phys. Lett. B} \textbf{769}, 554--560 (2017).
+\bibitem{fell} Fell, J. M. G. A Hausdorff topology for the closed subsets of a locally compact non-Hausdorff space. \emph{Proc. Am. Math. Soc.} \textbf{13}, 472--476 (1962).
+\bibitem{kechris} Kechris, A. S. \emph{Classical Descriptive Set Theory} (Springer, 1995).
+\bibitem{karlhede} Karlhede, A. A review of the geometrical equivalence of metrics in general relativity. \emph{Gen. Relativ. Gravit.} \textbf{12}, 693--707 (1980).
+\bibitem{coley} Coley, A., Hervik, S. \& Pelavas, N. Spacetimes characterized by their scalar curvature invariants. \emph{Class. Quantum Grav.} \textbf{26}, 025013 (2009).
+\bibitem{pravda} Pravda, V., Pravdov\'a, A., Coley, A. \& Milson, R. All space-times with vanishing curvature invariants. \emph{Class. Quantum Grav.} \textbf{19}, 6213--6236 (2002).
+\bibitem{gao} Gao, S. \& Kechris, A. S. \emph{On the Classification of Polish Metric Spaces Up to Isometry}. Mem. Am. Math. Soc. \textbf{161}, no. 766 (2003).
+\bibitem{hmt} Hallb\"ack, A., Malicki, M. \& Tsankov, T. Continuous logic and Borel equivalence relations. \emph{J. Symbolic Logic} \textbf{88}, 1725--1752 (2023).
+\bibitem{malicki} Malicki, M. Isomorphism of locally compact Polish metric structures. \emph{J. Symbolic Logic} \textbf{89}, 646--664 (2024).
+\bibitem{kechris24} Kechris, A. S. \emph{The Theory of Countable Borel Equivalence Relations} (Cambridge Univ. Press, 2024).
+\bibitem{bs} Bergfalk, J. \& Smythe, I. B. Manifold classification from the descriptive viewpoint. Preprint at \url{https://arxiv.org/abs/2512.24996} (2025).
+\bibitem{sanov} Sanov, I. N. A property of a representation of a free group. \emph{Dokl. Akad. Nauk SSSR} \textbf{57}, 657--659 (1947).
+\bibitem{weihrauch} Weihrauch, K. \emph{Computable Analysis: An Introduction} (Springer, 2000).
+\bibitem{downey} Downey, R. G. \& Melnikov, A. G. Computably compact metric spaces. \emph{Bull. Symbolic Logic} \textbf{29}, 170--263 (2023).
+\bibitem{melnikovnies} Melnikov, A. G. \& Nies, A. The classification problem for compact computable metric spaces. In \emph{The Nature of Computation. Logic, Algorithms, Applications} (CiE 2013), Lect. Notes Comput. Sci. \textbf{7921}, 320--328 (Springer, 2013).
+\bibitem{pour} Pour-El, M. B. \& Richards, J. I. The wave equation with computable initial data such that its unique solution is not computable. \emph{Adv. Math.} \textbf{39}, 215--239 (1981).
+\bibitem{cubitt} Cubitt, T. S., P\'erez-Garc\'ia, D. \& Wolf, M. M. Undecidability of the spectral gap. \emph{Nature} \textbf{528}, 207--211 (2015).
+\bibitem{nabutovsky} Nabutovsky, A. \& Weinberger, S. The fractal nature of Riem/Diff I. \emph{Geom. Dedicata} \textbf{101}, 1--54 (2003).
+\bibitem{etesi} Etesi, G. \& N\'emeti, I. Non-Turing computations via Malament--Hogarth space-times. \emph{Int. J. Theor. Phys.} \textbf{41}, 341--370 (2002).
+\bibitem{turing} Turing, A. M. On computable numbers, with an application to the Entscheidungsproblem. \emph{Proc. Lond. Math. Soc.} \textbf{42}, 230--265 (1937).
+\bibitem{soare} Soare, R. I. \emph{Turing Computability: Theory and Applications} (Springer, 2016).
+\bibitem{cahen} Cahen, M. \& Wallach, N. Lorentzian symmetric spaces. \emph{Bull. Am. Math. Soc.} \textbf{76}, 585--591 (1970).
+\bibitem{candela} Candela, A. M., Flores, J. L. \& S\'anchez, M. On general plane fronted waves. Geodesics. \emph{Gen. Relativ. Gravit.} \textbf{35}, 631--649 (2003).
+\bibitem{holland} Holland, J. \& Sparling, G. Sachs equations and plane waves II: isometries and conformal isometries. Preprint at \url{https://arxiv.org/abs/2405.12748} (2024).
+\bibitem{donnelly} Donnelly, W. \& Giddings, S. B. Diffeomorphism-invariant observables and their nonlocal algebra. \emph{Phys. Rev. D} \textbf{93}, 024030 (2016).
+\bibitem{brunetti} Brunetti, R., Fredenhagen, K. \& Rejzner, K. Quantum gravity from the point of view of locally covariant quantum field theory. \emph{Commun. Math. Phys.} \textbf{345}, 741--779 (2016).
+\end{thebibliography}
+
+\section*{方法}
+\subsection*{统一的表示空间}
+我们利用通常的光滑 Whitney 嵌入定理，将所有允许的四维流形表示为 $\R^9$ 中的嵌入子流形，不要求等距嵌入。由可数序列的有理环境盒、光滑局部图像映射及度规矩阵表示流形及其张量。要求每个重叠区域上的严格相容性以及可数重叠图的连通性，就在可分光滑函数空间的可数乘积中定义了 Borel 子集。每个有效表示确定其所表示的几何，而且每个允许的几何至少有一个表示。补充材料第 1 节证明了这两点；无须选取微分同胚类的代表元。
+
+\subsection*{内禀标架记录}
+在全标架丛 $P=\operatorname{Fr}(M)$ 上，局部标架坐标为 $(x,U)$、切向量为 $(v,W)$ 时，两种形式为 $\theta=U^{-1}v$ 和 $\omega_g=U^{-1}(W+\mathsf C_g(v)U)$，其中 $(\mathsf C_g(v))^a{}_b=\Gamma^a_{\mu b}v^\mu$。它们定义正定度量 $h_g$。令 $d$ 为其长度距离，不同连通分支之间的距离定义为无穷大。定义
+\[
+ \rho(p)=\min\{1,\sup\{r>0:\overline B_d(p,r)\text{ 为紧集}\}\}
+\]。
+长度密度 $1/\rho$ 在每个分支上给出具有紧闭球性质的距离 $D$。将 $D$ 扩展为不同分支之间取无穷大，并令
+\[
+ \widehat D(p,q)=\min\{D(p,q),1+D(p,qJ)\},\qquad J=\operatorname{diag}(-1,1,1,1)
+\]。
+无论标架丛连通还是具有两个分支，这都是一个有限的、具有紧闭球性质的度量，并保持标架丛原有拓扑。与 $(\theta,\omega_g)$ 的分量对偶的四个水平向量场和十六个垂直向量场，乘以 $\rho$ 后变得完备。从任一根出发，其有理时间流的有限组合及 $J$ 到达一个稠密集合。记录 $T_s(p)$ 包含所有组合终点的 $\widehat D$ 与 $d$ 距离，以及原度规在这些标架中的分量，归一化至 $Z=[0,1]^{\N}$。对扩展距离采用 $\ell(r)=r/(1+r)$ 及 $\ell(\infty)=1$；对实数分量采用 $1/2+\arctan(r)/\pi$。两种距离分别用于全局延拓和平滑性。相等记录确定唯一的保持根的自然标架丛等距映射。补充材料第 2、3 节给出逐坐标图的路径及流逼近、联合 Borel 性以及根化等价证明。
+
+\subsection*{消除初始标架的选择}
+在 $Z$ 的固定可数开集基中每个开集的逆像内，以 $\widehat D$ 距离小于一的有限链构造分支。保留那些记录像的闭包包含于某个有界闭球记录像中的分支。所得紧集构成一个内禀的非空可数族 $\mathcal A_s$。Borel 规则选出成员 $K_s$；对组合词重新编号可以从任一成员恢复整个族。通过相互枚举的测试定义可逆交换。补充材料第 4、5 节构造固定自由子群 $\Gamma$ 及其作用。对记录紧集超空间的固定开集基 $(V_n)$，闭集编码为
+\[
+ \Ob(s)=(\Gamma,B_s),\qquad
+ B_s=\{\gamma a^n:\gamma\in\Gamma,\ n\geq0,\ \gamma^{-1}\cdot K_s\in V_n\}
+\]。
+这里 $a$ 是离散洛伦兹子群的两个生成元之一。陪集互不相交；两个集合的共同平移强制实现所要求的轨道等价。即使流形变化，输入和目标仍是固定的标准 Borel 空间。
+
+对于直接几何检验，在源时空选根 $p$，取目标标架丛的紧致穷竭 $(C_m)$。用记录空间上任一固定的相容乘积度量 $d_Z$，比较恰好满足
+\[
+ s\Iso t\quad\Longleftrightarrow\quad\exists m:\min_{q\in C_m}d_Z(T_s(p),T_t(q))=0
+\]。
+紧致性保证零最小值实际取得，根化等价给出所需等距映射。并未假定这一可数判据或 Borel 构造本身是有限时间终止的算法。
+
+\subsection*{有效输入及停机归约}
+$\R^4$ 上度规的有效名称提供系数及其直至二阶导数在紧集上一致的任意精度逼近与连续性模量。即使预先保证解析性、Ricci 平坦性及测地完备性，反面定理在这些输入上仍然成立。只要更一般的输入表示允许对这一子类进行统一有效编码，同一结论就适用。我们不要求算法判断这些前提是否满足。
+
+对于机器 $e$，若它在空白输入上首次于第 $N$ 步停机，令 $\alpha_e=2^{-N-1}$，否则令 $\alpha_e=0$。这是统一可计算的实数；模拟 $k$ 步即可达到至多 $2^{-k}$ 的误差。见证度规为
+\[
+ g_e=2\,du\,dv+dx^2+dy^2+\alpha_e(x^2-y^2)du^2
+\]。
+其曲率分量 $R_{uxux}=-\alpha_e$、$R_{uyuy}=\alpha_e$ 的横向迹为零，全部度规均解析且 Ricci 平坦。测地线方程给出仿射的 $u$、常系数线性横向方程和可积分的剩余方程，因此全部测地完备。时空恰好在机器不停机时平坦。对于正参数 $\alpha,\beta$，取 $c=\sqrt{\alpha/\beta}$，变换 $(u,v,x,y)\mapsto(cu,v/c,x,y)$ 将 $g_\beta$ 拉回为 $g_\alpha$。见证族因此恰有两个等距类，其比较具有停机图灵度。补充材料第 6 节给出精确计算及双向预言机归约。这一构造是反驳普遍判定问题的见证，并不意味着正面分类定理限于平面波。
+
+\textbf{数据可用性。} 本文未使用观测或实验数据。两个主结果所需的全部定义与解析证明均在正文及补充材料中提供。
+
+\textbf{代码可用性。} 本文是解析研究。早期有限符号验证及研究记录存档于 \url{https://github.com/youn34756-ship-it/PC-42/tree/generalized-complete-observables/generalized-observables}。有限验证并不求值无限轨道编码，也不证明普遍定理。
+
+\textbf{人工智能辅助。} ChatGPT 辅助探索性数学推导及论文撰写。作者负责审阅并核验论证与结论。
+
+\textbf{致谢、资助、作者贡献和利益冲突。} 投稿前由作者确认。
+
+\textbf{其他信息。} 随文提供补充材料。通讯作者 Jing-Hong Han（联系方式待确认）。
+
+\end{document}
